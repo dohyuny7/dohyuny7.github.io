@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
       el.innerHTML = marked.parse(md, { gfm: true, breaks: false });
       pairAdjacentImages(el);
       wireAllImageSkeletons(el);
+      wireLightbox(el);
       document.title = deriveTitle(el) + ' \u2014 Dohyun Yang';
     })
     .catch(function (err) {
@@ -103,6 +104,23 @@ document.addEventListener('DOMContentLoaded', function () {
         i += 1;
       }
     }
+  }
+
+  // Click any figure to view it full size; click again or Esc to close.
+  function wireLightbox(root) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'lightbox';
+    const big = document.createElement('img');
+    dialog.appendChild(big);
+    document.body.appendChild(dialog);
+    dialog.addEventListener('click', function () { dialog.close(); });
+    root.querySelectorAll('img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        big.src = img.src;
+        big.alt = img.alt;
+        dialog.showModal();
+      });
+    });
   }
 
   function deriveTitle(root) {
