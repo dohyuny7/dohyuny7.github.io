@@ -4,13 +4,11 @@
 
 **Berkeley Formula Racing - B26 - On-track testing at competition speed**
 
-I conducted two independent flow visualization methods on the B26 rear wing flaps (elements 2 and 3), both run on track at full competition speed: surface oil flow visualization, and yarn tufts filmed from an onboard rearward-facing GoPro camera. The flow-viz is a fluorescent mixture of kerosene oil and pigment applied on test sections before running the car, where local shear streaks it in the direction of flow. Regions with clean, near-invisible streaks mark high-shear attached flow, while pooling or splotching marks low shear separated flow. The tufts show the direction and quality of flow in real time. Between them, and analyzed against CFD, they identify the same spanwise structure three different ways. Additionally, in one case, identifying a mechanism a pattern that neither mechanism could explain on its own. 
+I conducted two independent flow visualization methods on the B26 rear wing flaps (elements 2 and 3), both run on track at full competition speed: surface oil flow visualization, and yarn tufts filmed from an onboard rearward-facing GoPro camera. The flow-viz is a fluorescent mixture of kerosene oil and pigment applied on test sections before running the car, where local shear streaks it in the direction of flow. Regions with clean, near-invisible streaks mark high-shear attached flow, while pooling or splotching marks low shear separated flow. The tufts show the direction and quality of flow in real time. Between them, and analyzed against CFD, they identify the same spanwise structure three different ways. In one case, putting them together also identified the mechanism behind a pattern that neither method could explain on its own.
 
 ## The spanwise structure
 
-Full-car CFD shows flow varying strongly across span in the rear wing and driver-head regions. Near the swan neck mounts (first image) the flow stays relatively well attached, and the streamlines are straight and organized. Exactly at midplane (second image) and in the wake of driver-head, a closed recirculation bubble appears, visible as a tight vortex core. And finally, near the endplates (third image), a secondary vortex core forms, this time higher up and closer to the first flap. 
-
-CFD of the rear wing and driver-head region shows the flow varying strongly across the span. Near the swan-neck mounts the flow stays attached, streamlines tight and organized. On the midplane, in the wake of the driver's head, a closed recirculation bubble forms, visible as a tight vortex core:
+Full-car CFD shows the flow varying strongly across span in the rear wing and driver-head regions. Near the swan-neck mounts (first image) the flow stays relatively well attached, and the streamlines are straight and organized. On the midplane (second image), in the wake of the driver's head, a closed recirculation bubble forms, visible as a tight vortex core. And near the endplates (third image), a secondary vortex core forms, this time higher up and closer to the first flap.
 
 ![CFD velocity field near the swan-neck station, attached flow](figures/velocity-y-0.20.png)
 ![CFD velocity field on the midplane, recirculation behind the driver head](figures/velocity-y-0.10.png)
@@ -39,7 +37,7 @@ Further outboard toward the endplates, the picture is more interesting: tufts st
 
 Flap 2 (topmost element) is mostly  clean, with minimal clumps and pooling, and is consistent spanwise and chordwise.
 
-Flap 1 (between flap 1 and mainplane) shows more structure. There are two or three vertical clumps on either side near mid-span, directly behind the driver's head and slightly outboard. There is also a large patch near the endplate. Additionally, there is a clear gap between the mid-span clumps and the outboard patch, and that gap sits at the spanwise station where CFD shows clean flow. The oil-flow, the tufts, and the CFD all place the attached band in roughly the same Y location.
+Flap 1 (between flap 2 and the mainplane) shows more structure. There are two or three vertical clumps on either side near mid-span, directly behind the driver's head and slightly outboard. There is also a large patch near the endplate. Additionally, there is a clear gap between the mid-span clumps and the outboard patch, and that gap sits at the spanwise station where CFD shows clean flow. The oil-flow, the tufts, and the CFD all place the attached band in roughly the same Y location.
 
 Note: some pooling near the leading edge is an artifact rather than a flow feature. The mixture was sprayed on and the car took a moment to idle before launch, so gravity streaked some of it before there was any airflow to influence the paint. Pooling from gravity looks very similar to pooling from low shear. In future tests for B27, I will make sure to apply the paint to test sections moments before launch. 
 
