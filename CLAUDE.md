@@ -13,7 +13,10 @@ Static GitHub Pages site (`.nojekyll`, no build step). Push to `main` = deploy t
 
 ## Rendering rules (site.js)
 
-- Two image lines with no blank line between them (or back to back) render side by side (`.img-pair`). Separate with a paragraph to stack full-width.
+- Figures are capped at 460px tall and centered; click any figure to enlarge.
+- 2–3 image lines back to back render as one row (`.img-pair`). Use for comparisons (photo vs CFD, before/after).
+- `![alt](src "right")` or `"left"` floats a figure beside the text that follows it; add `narrow` for portrait photos (`"right narrow"`). Use when the next paragraph(s) discuss that figure and are long enough to fill its height; keep wide plots and detailed CFD renders centered. A float stacks under an earlier float on the same side, so don't float two figures close together. On phones floats become full width.
+- Video: `<video class="fig-video-right" ...>` floats a clip beside text.
 - Raw HTML works in the markdown (used for `<video autoplay loop muted playsinline>`).
 - Page `<title>` is taken from the markdown's `# H1`.
 - Tables via GFM.

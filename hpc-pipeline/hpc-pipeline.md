@@ -12,19 +12,19 @@ I decommissioned all of it and rebuilt from a different starting question: what 
 
 ## What it does
 
-A teammate opens the tool, logs in, and gets four panels: submit, live job monitor, jobs/download, and cluster availability. Submitting a job means picking a `.sim` file, a cluster partition, and a core count. The backend validates that core count against each partition's actual node size (16 cores/node on most partitions, 36 on one, 24 and 64 on others) so a teammate can't request something the scheduler will reject, and generates the PBS script from a template reconciled line-for-line against the cluster admin's own working script, including a master-node oversubscription fix that was costing the team a 13x slowdown. The job-name field also enforces the team's naming convention directly in the placeholder text, so a run is self-describing before it's even submitted.
+![Submit panel](figures/submit-panel.png "right")
 
-![Submit panel](figures/submit-panel.png)
+A teammate opens the tool, logs in, and gets four panels: submit, live job monitor, jobs/download, and cluster availability. Submitting a job means picking a `.sim` file, a cluster partition, and a core count. The backend validates that core count against each partition's actual node size (16 cores/node on most partitions, 36 on one, 24 and 64 on others) so a teammate can't request something the scheduler will reject, and generates the PBS script from a template reconciled line-for-line against the cluster admin's own working script, including a master-node oversubscription fix that was costing the team a 13x slowdown. The job-name field also enforces the team's naming convention directly in the placeholder text, so a run is self-describing before it's even submitted.
 
 ![Cluster availability panel](figures/cluster-availability.png)
 
-Once submitted, STAR-CCM+ runs a single chained batch process on the cluster: geometry operations, meshing, solving, and a post-processing export macro, all in one job, operating on the same in-memory solved simulation rather than reloading it for a separate export step. The console streams live, so a teammate can monitor solver residuals converge and then watch the export macro fire from the finished solution without leaving the browser.
+![Live console output during a run](figures/live-console.png "left")
 
-![Live console output during a run](figures/live-console.png)
+Once submitted, STAR-CCM+ runs a single chained batch process on the cluster: geometry operations, meshing, solving, and a post-processing export macro, all in one job, operating on the same in-memory solved simulation rather than reloading it for a separate export step. The console streams live, so a teammate can monitor solver residuals converge and then watch the export macro fire from the finished solution without leaving the browser.
 
 That macro writes every scene to PNG and every report value to a text file, formatted to the team's own CFD standards document (raw values, half-car, undoubled, with a locked downforce sign convention) so results are consistent regardless of who ran the job:
 
-![Actual force_reports.txt output](figures/force-report-output.png)
+![Actual force_reports.txt output](figures/force-report-output.png "right narrow")
 
 Results come back as a single zip a teammate can pull from the jobs panel.
 

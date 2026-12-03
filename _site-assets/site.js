@@ -56,6 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
     })
     .then(function (md) {
       el.innerHTML = marked.parse(md, { gfm: true, breaks: false });
+      floatTaggedFigures(el);
       pairAdjacentImages(el);
       wireAllImageSkeletons(el);
       wireLightbox(el);
@@ -86,24 +87,43 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
 
-    const paras = Array.from(root.querySelectorAll('p'));
-    let i = 0;
-    while (i < paras.length - 1) {
-      const a = paras[i];
-      const b = paras[i + 1];
-      const aImg = a.children.length === 1 && a.children[0].tagName === 'IMG';
-      const bImg = b.children.length === 1 && b.children[0].tagName === 'IMG';
-      if (aImg && bImg && a.nextElementSibling === b) {
-        const wrap = document.createElement('div');
-        wrap.className = 'img-pair';
-        a.parentNode.insertBefore(wrap, a);
-        wrap.appendChild(a);
-        wrap.appendChild(b);
-        i += 2;
-      } else {
-        i += 1;
+    const isFig = function (p) {
+      return p && p.tagName === 'P' && p.children.length === 1 &&
+        p.children[0].tagName === 'IMG' && !p.classList.contains('fig-float');
+    };
+    Array.from(root.querySelectorAll('p')).forEach(function (p) {
+      if (!isFig(p) || p.parentNode.classList.contains('img-pair')) return;
+      const run = [p];
+      while (run.length < 3 && isFig(run[run.length - 1].nextElementSibling)) {
+        run.push(run[run.length - 1].nextElementSibling);
       }
-    }
+      if (run.length < 2) return;
+      const row = document.createElement('div');
+      row.className = 'img-pair img-row-' + run.length;
+      p.parentNode.insertBefore(row, p);
+      run.forEach(function (q) { row.appendChild(q); });
+    });
+  }
+
+  // ![alt](src "right") or "left" floats a figure beside the text that
+  // follows it; add "narrow" for portrait photos.
+  function floatTaggedFigures(root) {
+    root.querySelectorAll('img[title]').forEach(function (img) {
+      const words = img.title.split(/\s+/);
+      const side = words.indexOf('left') >= 0 ? 'left' : words.indexOf('right') >= 0 ? 'right' : null;
+      if (!side) return;
+      img.removeAttribute('title');
+      let p = img.parentElement;
+      if (p.tagName !== 'P' || p.children.length > 1) {
+        const wrap = document.createElement('p');
+        p.parentNode.insertBefore(wrap, p);
+        wrap.appendChild(img);
+        if (!p.textContent.trim() && !p.children.length) p.remove();
+        p = wrap;
+      }
+      p.classList.add('fig-float', 'fig-' + side);
+      if (words.indexOf('narrow') >= 0) p.classList.add('fig-narrow');
+    });
   }
 
   // Click any figure to view it full size; click again or Esc to close.

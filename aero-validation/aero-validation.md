@@ -20,11 +20,9 @@ Both experimental methods find that same band independently.
 
 ## Tufts
 
-![Onboard tuft footage, rear wing at speed](figures/tufts-still.png)
-
-<video autoplay loop muted playsinline width="100%" poster="figures/tufts-still.png">
+<video class="fig-video-right" autoplay loop muted playsinline poster="figures/tufts-still.png">
   <source src="figures/tufts-video.mp4" type="video/mp4">
-  Video not supported in this browser. See the still frame above.
+  Video not supported in this browser.
 </video>
 
 Across the full clip, tufts nearest and directly behind the swan necks stay flat and attached for the entire run and never separate once. Directly behind the driver's head, between the swan necks, the tufts move constantly, consistent with the recirculation bubble CFD predicts at that station.
@@ -33,7 +31,7 @@ Further outboard toward the endplates, the picture is more interesting: tufts st
 
 ## Oil-flow, pressure side
 
-![Rear wing flaps, pressure side](figures/flowviz-pressure.jpg)
+![Rear wing flaps, pressure side](figures/flowviz-pressure.jpg "right")
 
 Flap 2 (topmost element) is mostly  clean, with minimal clumps and pooling, and is consistent spanwise and chordwise.
 
@@ -48,12 +46,11 @@ The clumps on flap 1 and the less-visible streaks on flap 2 are not an artifact 
 
 ## Oil-flow, suction side
 
-![Rear wing flap, suction side sawtooth pattern](figures/flowviz-suction.jpg)
-
 The suction side shows a pronounced sawtooth streaking pattern, fine and closely spaced, running almost the full span of the element.
 
 The same Q-criterion field partially explains this too. From behind, the simulation shows a row of discrete vortex structures sitting close to where the sawtooth appears:
 
+![Rear wing flap, suction side sawtooth pattern](figures/flowviz-suction.jpg)
 ![Suction side sawtooth compared against Q-criterion vortex structures, rear view](figures/q-criterion-suction.png)
 
 The mechanism is the same one behind the pressure-side clumps: streamwise vortex legs, cleared by high shear where they pass and leaving pooled oil in the low-shear gaps between them.
