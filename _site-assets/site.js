@@ -123,6 +123,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       p.classList.add('fig-float', 'fig-' + side);
       if (words.indexOf('narrow') >= 0) p.classList.add('fig-narrow');
+      // "crop" shows a 4:3 window, "square" a 1:1 window; "y60" moves it 60% down.
+      // The lightbox still opens the full photo.
+      if (words.indexOf('crop') >= 0) p.classList.add('fig-crop');
+      if (words.indexOf('square') >= 0) p.classList.add('fig-square');
+      words.forEach(function (w) {
+        if (/^y\d+$/.test(w)) img.style.objectPosition = '50% ' + w.slice(1) + '%';
+      });
     });
   }
 

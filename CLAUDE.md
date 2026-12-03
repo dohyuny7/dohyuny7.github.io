@@ -5,7 +5,7 @@ Static GitHub Pages site (`.nojekyll`, no build step). Push to `main` = deploy t
 ## Layout
 
 - `index.html` — landing page (bio, headshot at `_site-assets/headshot.jpg`).
-- `projects.html` — card grid. Each card is hand-written HTML: image, tag, title, 1–2 sentence blurb. Unfinished projects use `card card-pending`.
+- `projects.html` — card grid. Each card is hand-written HTML: image, tag, title, 1–2 sentence blurb. Card images are cropped to 4:3 to fill the card, so point them at an unpadded figure (no baked-in margins). Unfinished projects use `card card-pending`.
 - `<project>/index.html` — identical shell for every project; only `<title>`, `<meta name="description">` and `data-md="./<project>.md"` differ.
 - `<project>/<project>.md` — the writeup. `_site-assets/site.js` fetches it and renders it with `marked`.
 - `<project>/figures/` — images and video for that project.
@@ -15,7 +15,7 @@ Static GitHub Pages site (`.nojekyll`, no build step). Push to `main` = deploy t
 
 - Figures are capped at 460px tall and centered; click any figure to enlarge.
 - 2–3 image lines back to back render as one row (`.img-pair`). Use for comparisons (photo vs CFD, before/after).
-- `![alt](src "right")` or `"left"` floats a figure beside the text that follows it; add `narrow` for portrait photos (`"right narrow"`). Use when the next paragraph(s) discuss that figure and are long enough to fill its height; keep wide plots and detailed CFD renders centered. A float stacks under an earlier float on the same side, so don't float two figures close together. On phones floats become full width.
+- `![alt](src "right")` or `"left"` floats a figure beside the text that follows it; add `narrow` for portrait photos (`"right narrow"`). To make a tall photo match short text, crop it inline with `crop` (4:3 window) or `square`, and shift the window with `y60` (60% down); the lightbox still shows the full photo. Example: `"right crop y60"`. Use when the next paragraph(s) discuss that figure and are long enough to fill its height; keep wide plots and detailed CFD renders centered. A float stacks under an earlier float on the same side, so don't float two figures close together. On phones floats become full width.
 - Video: `<video class="fig-video-right" ...>` floats a clip beside text.
 - Raw HTML works in the markdown (used for `<video autoplay loop muted playsinline>`).
 - Page `<title>` is taken from the markdown's `# H1`.

@@ -518,6 +518,10 @@ hr {
 .fig-right { float: right; clear: right; margin-left: 28px; }
 .fig-left { float: left; clear: left; margin-right: 28px; }
 .fig-float img { margin: 0; width: 100%; max-height: none; }
+.fig-float.fig-crop { width: 36%; }
+.fig-float.fig-square { width: 28%; }
+.fig-crop img { aspect-ratio: 4/3; object-fit: cover; }
+.fig-square img { aspect-ratio: 1; object-fit: cover; }
 .project-content video.fig-video-right { float: right; clear: right; width: 48%; margin: 0.35em 0 1em 28px; }
 .project-content::after { content: ""; display: block; clear: both; }
 
