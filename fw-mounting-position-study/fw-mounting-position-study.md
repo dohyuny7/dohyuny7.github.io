@@ -1,9 +1,11 @@
-![Car overview](figures/carview-cp-top-front-right.png)
+![The B26 nose and undertray at the track](figures/car-nose-photo.jpg)
 
 # Front Wing Sensitivity & Aeromap Study
 
 **Berkeley Formula Racing - B26 - Simcenter STAR-CCM+**
 Half-car RANS, 37M cells - 7 mounting positions at 0.125" spacing
+
+![B26 surface pressure, CFD overview](figures/carview-cp-top-front-right.png "right")
 
 The B26 front wing bolts to the nose through a hole pattern giving seven fixed installation heights, +/-0.375" from baseline. The general rule that a lower ground-effect dependent element is better does not exactly hold true. Beyond a certain point, the undertray starts losing more downforce than the front wing gains. There is also a hard mechanical floor, since running the wing too low risks it scraping the ground during corner entry. I ran all seven positions in CFD to find where those two limits actually land.
 
