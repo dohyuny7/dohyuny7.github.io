@@ -1,4 +1,4 @@
-![B26 surface pressure in the skidpad simulation](figures/cp-iso.png)
+![Streamlines around the B26 in the skidpad simulation, colored by relative velocity](figures/streamlines-hero.png)
 
 # Cornering CFD Setup
 

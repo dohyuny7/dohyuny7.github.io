@@ -9,7 +9,7 @@ prefixes (clean URLs), so this file is the source of truth for ordering.
 | 2 | aero-validation | Done |
 | 3 | fw-mounting-position-study | Done, missing 5 of 7 cp-bottom renders |
 | 3b | cornering-cfd | Done, figures from Yankang's setup guide slides |
-| 4 | radiator-characterization | Text done, card pending. Needs with/without radiator sim pair + scenes |
+| 4 | radiator-characterization | Done, matched with/without radiator pair (Dec 3 2026 runs) |
 | 5 | hpc-pipeline | Done |
 | 6 | navier-stokes-solver | Done, all 9 figures in |
 | 7 | wind-tunnel | Build log only, CAD done, printing in progress |

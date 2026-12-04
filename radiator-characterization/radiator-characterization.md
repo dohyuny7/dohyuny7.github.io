@@ -1,3 +1,5 @@
+![B26 CFD geometry with the two radiator porous regions in gold](figures/geometry-radiators.png)
+
 # Radiator Porous-Media Model
 
 **Berkeley Formula Racing - B26 - Simcenter STAR-CCM+**
@@ -36,12 +38,41 @@ So the measured coefficient has to be divided by the core thickness. With a core
 | Inertial resistance Π<sub>i</sub> | 0.298 / 0.0523 = 5.70 kg/m⁴ |
 | Viscous resistance Π<sub>v</sub> | 0 |
 
-I then modeled each radiator as a porous region with these coefficients in the full-car model, in place of the empty sidepod it had before.
+I then added each radiator to the full-car model as a porous region with these coefficients. There's no duct or enclosure on the car: each radiator stands upright in open air on top of the undertray, beside the chassis just ahead of the rear tire.
 
-<!-- TODO: once the with/without pair is rerun on identical geometry, add:
-- a "## Result" section with the rear wing / total DF and drag delta (half-car or full-car, reference velocity)
-- one or two scenes: velocity through the sidepod with and without the porous region
-Resume figure was "an estimated 15% rear-wing downforce underprediction"; replace with the fresh number. -->
+## Result
+
+To see what the radiators actually change, I ran the B26 straight-line case twice with identical geometry and mesh settings, once with the porous regions and once without. Both are half-car runs with a symmetry plane at 15 m/s, so the forces below are for half the car and one radiator. Downforce is positive.
+
+| | No radiator | Radiator | Change |
+|---|---|---|---|
+| Front wing | 87.9 N | 87.7 N | −0.3% |
+| Rear wing | 92.4 N | 94.1 N | +1.8% |
+| Undertray | 30.9 N | 34.6 N | +12% |
+| Body | 11.7 N | 13.7 N | +17% |
+| **Total downforce** | **207.9 N** | **215.1 N** | **+3.5%** |
+| Total drag | 95.0 N | 95.2 N | +0.2% |
+
+Doubled to full car, ClA goes from 3.02 to 3.12. The center of pressure moves back by about a centimeter (0.78 to 0.79 m behind the front axle), and the radiator passes 0.4 kg/s of air with a 30 Pa pressure drop across the core.
+
+This was not what I expected. An earlier with/without comparison, made before the geometry was matched, put the effect mostly on the rear wing at around 15%. With matched runs the rear wing moves by less than 2%. The radiators add about 3.5% to total downforce and almost nothing to drag, and most of the gain is on the undertray and body.
+
+A side slice through the radiator plane (y = −0.55 m) shows the core as a vertical band ahead of the rear tire, with slower air behind it and a larger low-speed wake behind the tire:
+
+![Side velocity slice at y = −0.55 m, no radiator](figures/velocity-side-no-radiator.jpg)
+![Side velocity slice at y = −0.55 m, with radiator](figures/velocity-side-radiator.jpg)
+
+Looking from behind at x = 1.10 m, the slice cuts straight through the radiators. Air coming through the core is clearly slower than the freestream, and the vortex structure beside the chassis shifts:
+
+![Rear velocity slice at x = 1.10 m, no radiator](figures/velocity-rear-no-radiator.jpg)
+![Rear velocity slice at x = 1.10 m, with radiator](figures/velocity-rear-radiator.jpg)
+
+From above at z = 0.25 m, the main difference is downstream: the wake outboard of each rear tire grows and gets slower.
+
+![Top velocity slice at z = 0.25 m, no radiator](figures/velocity-top-no-radiator.jpg)
+![Top velocity slice at z = 0.25 m, with radiator](figures/velocity-top-radiator.jpg)
+
+My best guess for the undertray gain is that the core blocks part of the flow over the top of the undertray and raises the pressure on it just upstream of the radiator. With no duct, the rest of the air can spill around the core instead. I haven't confirmed that with a pressure plot of the floor yet.
 
 The model is now the team's standard cooling boundary condition for full-car runs.
 
@@ -51,6 +82,8 @@ The test was cold flow only: room-temperature air through a core with no coolant
 
 There were no seals between the radiator and the tunnel walls, so some air went around the core instead of through it. That probably makes the measured resistance read a little low.
 
-The angled runs show B ranging from 0.153 to 0.421 Pa·s²/m² across ±15°, so the loss depends a lot on how the radiator sits relative to the incoming flow. The model uses the 0° value regardless of the radiator's actual mounting angle in the sidepod.
+The angled runs show B ranging from 0.153 to 0.421 Pa·s²/m² across ±15°, so the loss depends a lot on how the radiator sits relative to the incoming flow. The model uses the 0° value regardless of the radiator's actual mounting angle on the car.
+
+The drag total only sums forces on solid walls. The porous region takes momentum out of the air without being a wall, so its own resistance may not be in that number at all, which would explain why drag barely moves. I still need to check how our force report handles it.
 
 I also haven't run the porous region on its own in a duct to check that it reproduces the measured ΔP vs u curve. That would be the quickest way to rule out a setup error on the CFD side. Past that, the real validation would be pressure taps on either side of the radiator on the car itself, which would also cover the hot-coolant case.
