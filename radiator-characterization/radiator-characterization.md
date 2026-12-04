@@ -9,7 +9,7 @@ Our car runs two KTM 450 SX-F radiators, one on each side of the driver. Until t
 
 ## Where the data came from
 
-The pressure-drop data comes from an ME 103 wind tunnel study run by my teammate Yankang Liu and four classmates in Fall 2024. I was not involved in the testing. My part started once their report was done: going through their data, deciding which of it to use, converting it into coefficients STAR-CCM+ could take, and building the porous region into our full-car model.
+The pressure-drop data comes from an ME 103 wind tunnel study run by my teammate Yankang Liu and four classmates in Fall 2024. I was not involved in the testing. My part started once their report was done: going through their data, deciding which of it to use, converting it into coefficients STAR-CCM+ could take, and building the porous region into our full-car model. The tunnel photos and plots on this page are from their report.
 
 Their setup mounted an 11" by 4.5" section of the radiator core in the 10" by 12" wind tunnel in Hesse Hall. They measured total pressure in front of and behind the core with a pitot tube and an inclined manometer, sweeping tunnel speed from about 4 to 20 m/s. They repeated the sweep at three pitot heights (15⅝", 13⅝" and 11") and at four radiator angles (±10° and ±15°), then fit each sweep to
 
@@ -17,13 +17,21 @@ Their setup mounted an 11" by 4.5" section of the radiator core in the 10" by 12
 
 where the linear A term is the viscous (Darcy) loss and the quadratic B term is the inertial (Forchheimer) loss.
 
+![Hesse Hall wind tunnel with the radiator mounted in the test section](figures/tunnel-setup.jpg)
+![Radiator core in the test section, pitot tube at the outlet](figures/radiator-in-tunnel.jpg)
+
 ## Choosing what to use
 
 The fits are not all equally trustworthy, and a big part of the work was deciding which numbers to carry into the model.
 
-The A values are scattered across trials, and three of the seven come out negative, which has no physical meaning for a resistance. The report attributes this to a systematic error in the setup. The manometer resolution is 0.02 inH₂O, which works out to about 7 Pa of uncertainty on each pressure drop, and at the low end of the sweep that is most of the reading. The viscous term also only dominates at very low Reynolds number, far below anything the car sees on track. So I set the viscous coefficient to zero and kept only the inertial term.
+![Uncertainty in the Forchheimer coefficient vs tunnel speed, 0° at three heights](figures/forchheimer-uncertainty.png "right")
 
-For the inertial term, I used the 0° fit at the middle pitot height (13⅝"), B = 0.298 Pa·s²/m². The top position sits closest to the unsealed gap between the radiator and the tunnel wall, which the report flags as a source of disturbance, and its B is 30 to 50% higher than the other two heights.
+The A values are scattered across trials, and three of the seven come out negative, which has no physical meaning for a resistance. The report attributes this to a systematic error in the setup. The manometer resolution is 0.02 inH₂O, which works out to about 7 Pa of uncertainty on each pressure drop, and at the low end of the sweep that is most of the reading. The report's uncertainty plot shows the same effect on the inertial coefficient: the error in f is above 20 at 4 m/s and drops to around 2 by 15 m/s. The viscous term also only dominates at very low Reynolds number, far below anything the car sees on track. So I set the viscous coefficient to zero and kept only the inertial term.
+
+For the inertial term, I used the 0° fit at the middle pitot height (13⅝"), B = 0.298 Pa·s²/m². The top position sits closest to the unsealed gap between the radiator and the tunnel wall, which the report flags as a source of disturbance, and its B is 30 to 50% higher than the other two heights. The second plot below is the angle sweep, which shows how much the loss also depends on mounting angle. That comes up again under limitations.
+
+![Pressure drop vs speed at three pitot heights, 0°](figures/dp-vs-u-heights.png)
+![Pressure drop vs speed at ±10° and ±15°, 11 in height](figures/dp-vs-u-angles.png)
 
 ## Converting to STAR-CCM+ inputs
 
@@ -82,7 +90,7 @@ The test was cold flow only: room-temperature air through a core with no coolant
 
 There were no seals between the radiator and the tunnel walls, so some air went around the core instead of through it. That probably makes the measured resistance read a little low.
 
-The angled runs show B ranging from 0.153 to 0.421 Pa·s²/m² across ±15°, so the loss depends a lot on how the radiator sits relative to the incoming flow. The model uses the 0° value regardless of the radiator's actual mounting angle on the car.
+The angled runs (all at the 11" height) show B ranging from 0.153 to 0.421 Pa·s²/m² across ±15°, so the loss depends a lot on how the radiator sits relative to the incoming flow. The model uses the 0° value regardless of the radiator's actual mounting angle on the car.
 
 The drag total only sums forces on solid walls. The porous region takes momentum out of the air without being a wall, so its own resistance may not be in that number at all, which would explain why drag barely moves. I still need to check how our force report handles it.
 
