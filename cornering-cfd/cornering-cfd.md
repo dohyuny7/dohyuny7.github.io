@@ -42,7 +42,7 @@ The template uses a 30 mm base size. My B26 baseline ran at 40 mm, which still c
 
 ## B26 results
 
-To see what cornering costs, I compared this run against the B26 straight-line baseline at the same 40 mm base size. The two run at different speeds (15 m/s straight, 10.179 m/s in the corner), so I compared ClA instead of raw force, using ρ = 1.225 kg/m³. The straight-line run is half-car with a symmetry plane, so its values are doubled here. Downforce is positive throughout.
+To see what cornering costs, I compared this run against the B26 straight-line baseline at the same 40 mm base size. The two run at different speeds (15 m/s straight, 10.179 m/s in the corner), so I compared ClA instead of raw force, using ρ = 1.225 kg/m³. The straight-line run is half-car with a symmetry plane, so its values are doubled here. Downforce is positive throughout. "Wheels and other" is everything not listed, mostly the wheels and suspension, which make a little lift.
 
 | Component | ClA, straight | ClA, corner | Retained |
 |---|---|---|---|
@@ -50,6 +50,7 @@ To see what cornering costs, I compared this run against the B26 straight-line b
 | Rear wing | 1.18 | 1.17 | 99% |
 | Undertray | 0.63 | 0.50 | 79% |
 | Body | 0.25 | 0.18 | 71% |
+| Wheels and other | −0.21 | −0.19 | |
 | **Full car** | **3.10** | **2.75** | **89%** |
 
 CdA drops from 1.33 to 1.23 over the same comparison, and the center of pressure moves forward by about 2 cm, from 0.75 m to 0.73 m behind the front axle.

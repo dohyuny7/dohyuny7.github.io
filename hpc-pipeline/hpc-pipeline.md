@@ -2,13 +2,13 @@
 
 **Berkeley Formula Racing - Python, aiohttp, asyncssh - Oracle Cloud + Sabalcore**
 
-BFR runs CFD on Sabalcore, an external HPC provider, via an 80,000-core-hour sponsorship I secured for the 2026 season alongside a STAR-CCM+ Power-on-Demand license. Our standard straight-line simulation, which took more than 4 days on the team workstation, now finishes in under 30 minutes on the cluster. Getting a job from a teammate's laptop onto that cluster, and a result back, is a problem that, for most teams, means SSH, PBS scripting, and manual file transfer, which places a long overhead on any CFD and becomes a tedious task for anyone who isn't already comfortable on the command line. I built and now maintain the tool that lets anyone on the team submit a job, monitor it, and download the result from a browser.
+BFR runs CFD on Sabalcore, an external HPC provider, via an 80,000-core-hour sponsorship I secured for the 2026 season alongside a STAR-CCM+ Power-on-Demand license. Our standard straight-line simulation, which took more than 4 days on the team workstation, now finishes in under 30 minutes on the cluster. For most teams, getting a job from a laptop onto a cluster like that, and the result back, means SSH, PBS scripts and manual file transfers. That adds overhead to every run and is tedious for anyone who isn't already comfortable on the command line. I built and now maintain the tool that lets anyone on the team submit a job, monitor it, and download the result from a browser.
 
 ## Rebuild
 
 My first version worked, just barely. It was a GitHub Pages frontend and a FastAPI backend running on the team's old workstation PC, reached from off campus through a Tailscale tunnel, which then SSH'd into Sabalcore. That chain had five unreliable links, one of them a PC that had to stay on 24/7 for anyone to submit a job. It failed constantly, often in ways that were hard to diagnose.
 
-I decommissioned all of it and rebuilt from a different starting question: what is the minimum number of connections with zero dependency on a personal machine? My answer was a relay that exists entirely on an infrastructure that constantly stays online. A tiny cloud VM serving as the frontend directly and holding open the only SSH connection to Sabalcore. That reduced five "jumps" into two, and removed the "is my PC asleep" as a failure mode entirely. 
+I decommissioned all of it and rebuilt from a different starting question: what is the minimum number of connections with zero dependency on a personal machine? My answer was a relay that runs entirely on infrastructure that stays online: a small cloud VM that serves the frontend itself and holds the only SSH connection to Sabalcore. That cut five "jumps" down to two and removed "is the PC asleep?" as a failure mode. 
 
 ## What it does
 
@@ -42,6 +42,6 @@ Building the pipeline surfaced a second problem: even with reliable job submissi
 
 ## Result
 
-Ten people (six returning teammates and four new recruits with no prior HPC experience), are all now running CFD through this tool without touching SSH, PBS, or a terminal. The team has run roughly 140 simulations and consumed over 20,000 of the sponsored core-hours through it this season.
+Ten people (six returning teammates and four new recruits with no prior HPC experience) are now running CFD through this tool without touching SSH, PBS, or a terminal. The team has run roughly 140 simulations and consumed over 20,000 of the sponsored core-hours through it this season.
 
 ![Jobs panel with live core-hour balance](figures/jobs-panel.png)
