@@ -27,6 +27,9 @@
   ], TILT = .85;   // tight: how much of the capture offset becomes coil radius (small = a thin, distinct tube); W: swirl speed as a fraction of U (the rest goes downstream, so smoke always moves at U); ramp: px of travel over which the spin builds up
   // near-side rear wing endplate (the yellow 118 panel), traced in frame px. Tip-vortex smoke behind it is hidden.
   const HELMET = 603;   // frame x of the helmet crest
+  // helmet shell (frame px, traced): of the near-side smoke heading at it, HIT of it strikes the face, slides up over
+  // the crown and is thrown upward, rejoining the flow over HIT_REL px
+  const HELM = { x: 607, y: 403, rx: 24, ry: 23 }, HIT = .25, HIT_REL = 70;
   // Local flow speed / U, for colour and dot speed. Soft patches at fixed features of this photo (frame px):
   // [cx, cy, sx, sy, dS]. Side-view FSAE aero: stagnation ahead of the nose; ground effect speeds air up under the
   // front wing and floor, and the diffuser slows it back down; mild speed-up over the nose crown; separated, slow air
@@ -360,6 +363,37 @@
     p.x += u2 * Up * dt; p.y += v2 * Up * dt;
   }
 
+  // Helmet strike. p.hm: undefined = not decided yet, -1 = misses (normal flow), 0 = sliding on the shell,
+  // >0 = released, frame px travelled since. Returns true when it moved the dot.
+  function helmet(p, dt) {
+    if (p.lane !== 'near' || p.tag !== 'in' || p.hm === -1) return false;
+    const [fx, fy] = toF(p.x, p.y);
+    if (fx > HELM.x + HELM.rx && p.hm === undefined) { p.hm = -1; return false; }   // went past without touching it
+    const L = U * p.sp * dt / s;   // frame px this step
+    let dx, dy;
+    if (!(p.hm > 0)) {
+      const ex = (fx - HELM.x) / HELM.rx, ey = (fy - HELM.y) / HELM.ry, r = Math.hypot(ex, ey) || 1;
+      if (r > 1.15) return false;   // not at the shell yet: the normal flow carries it in
+      // first touch decides: HIT of it strikes the shell, the rest passes outboard of the helmet
+      if (p.hm === undefined) { p.hm = Math.random() < HIT ? 0 : -1; if (p.hm < 0) return false; }
+      const nx = ex / r, ny = ey / r;
+      // tangent going up and over (-ny, nx), plus a pull that holds it just off the surface
+      dx = -ny + nx * (1.12 - r) * 4; dy = nx + ny * (1.12 - r) * 4;
+      if (nx > -.35) {   // reached the front of the crown: thrown off upward
+        const m = Math.hypot(-ny, nx - .3); p.kx = -ny / m; p.ky = (nx - .3) / m; p.hm = 1e-6;
+      }
+    } else {
+      const e = Math.min(1, p.hm / HIT_REL), w = 1 - e * e * (3 - 2 * e);   // smoothstep hand-back to the flow
+      const [u, v] = FIELD.near(fx, fy, true), m = Math.hypot(u, v) || 1;
+      dx = w * p.kx + (1 - w) * u / m; dy = w * p.ky + (1 - w) * v / m;
+      p.hm += L;
+      if (p.hm >= HIT_REL) p.hm = -1;
+    }
+    const m = Math.hypot(dx, dy) || 1;
+    p.x += dx / m * L * s; p.y += dy / m * L * s;
+    return true;
+  }
+
   // Vortices: steady corkscrews. Smoke that passes close to the start of one gets wound onto a helix around its
   // axis. Seen from slightly ahead (as this photo is), a helix projects to a looping trochoid, which is how
   // vortex streamlines look in side-view CFD.
@@ -514,7 +548,7 @@
         // In a vortex: picks up from the speed it arrived with, settling toward 1.2 U downstream.
         const goal = p.v ? 1.2 + (p.v.sp0 - 1.2) * Math.exp(-(p.v.s - p.v.s0) / 150) : speedAt(fx, fy, p.lane === 'near' ? speedNear : speed);
         p.sp += (goal - p.sp) * (1 - Math.exp(-dt / .4));
-        if (p.v || capture(p)) spin(p, dt); else advect(p, dt, FIELD[p.lane]);
+        if (p.v || capture(p)) spin(p, dt); else if (!helmet(p, dt)) advect(p, dt, FIELD[p.lane]);
         // vortex smoke wraps the near-side endplate's corner, in front of the car, so it doesn't collide with it
         if (p.x > W + 40 || p.y < -40 || p.y > H + 40 || (!p.v && p.lane === 'over' && solidAt(...toF(p.x, p.y)))) p.dead = true;
       }
