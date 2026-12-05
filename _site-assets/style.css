@@ -692,13 +692,4 @@ hr {
   .card-image::before { animation: none; background-position: 0 0; }
 }
 
-.project-content img {
-  background: var(--surface-2);
-  min-height: 220px;
-  opacity: 0;
-  transition: opacity 400ms ease;
-}
-.project-content img.is-loaded {
-  opacity: 1;
-  min-height: 0;
-}
+.project-content img:not(.is-loaded) { min-height: 220px; }  /* placeholder box; the sweep is in drawing.css */

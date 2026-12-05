@@ -5,6 +5,23 @@ h1, h2, h3 { text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 .num, .stats, .spec-stats { font-variant-numeric: tabular-nums; }
 
+/* ---------- image skeleton ----------
+   Until an image has fully downloaded its box shows a soft sweep and the picture itself is kept out of view
+   (object-position pushes it outside the box, so it can't paint in line by line). Once loaded it fades in whole.
+   Landing images opt in with class="skel" (marked .loaded by script); writeup figures use site.js's .is-loaded. */
+img.skel:not(.loaded), .project-content img:not(.is-loaded) {
+  background: linear-gradient(100deg, #141518 30%, #202127 50%, #141518 70%) 0 0 / 300% 100%;
+  animation: skel-sweep 1.6s ease-in-out infinite;
+  object-position: -99999px -99999px !important;
+}
+img.skel.loaded, .project-content img.is-loaded { animation: skel-in .45s ease; }
+@keyframes skel-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes skel-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  img.skel:not(.loaded), .project-content img:not(.is-loaded) { animation: none; }
+  img.skel.loaded, .project-content img.is-loaded { animation: none; }
+}
+
 /* ---------- keyboard focus and skip link ---------- */
 :focus-visible { outline: 2px solid var(--gold, #fdb515); outline-offset: 3px; }
 .tile:focus-visible, .pager a:focus-visible, .folds figure:focus-visible { outline-offset: -4px; }  /* clip-path would cut an outside outline */
