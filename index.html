@@ -147,6 +147,34 @@ section.block { padding: clamp(72px, 10vh, 120px) var(--pad); max-width: 1440px;
 .t-pending .pill::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--gold); border-radius: 50%; margin-right: 10px; animation: blink 1.4s infinite; }
 @keyframes blink { 50% { opacity: .2; } }
 
+/* ---------- off the clock ---------- */
+.h-lede { font-family: var(--serif); font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; color: var(--dim); max-width: 760px; margin-bottom: 48px; }
+.h-lede em { color: var(--ink); font-style: italic; }
+.hobbies { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: clamp(20px, 3vw, 40px); align-items: start; }
+.hcard { border-top: 2px solid var(--gold); padding-top: 18px; }
+.hcard h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; }
+.quip { font-family: var(--serif); font-style: italic; color: var(--gold); margin: 8px 0 20px; font-size: 18px; }
+.hcard .note { color: var(--dim); font-size: 15px; margin-top: 14px; }
+.hcard .mono.small { font-size: 12px; color: var(--faint); margin-top: 10px; }
+.clip { aspect-ratio: 4/3; overflow: hidden; background: #000; }
+.clip video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; filter: brightness(.85); }  /* 4:3 box trims the keyboard off the top of the frame */
+.stats { margin-top: 16px; border-top: 1px solid var(--line); }
+.stats li { list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.stats li .mono { color: var(--gold); }
+.folds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.folds figure { cursor: zoom-in; }
+.folds img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; filter: brightness(.8); transition: filter .3s; }  /* cream backdrops dimmed to sit on the dark page, like the work tiles */
+.folds figure:hover img { filter: none; }
+.folds figcaption { font-size: 14px; color: var(--dim); margin-top: 8px; line-height: 1.35; }
+.folds figcaption b { color: var(--ink); font-weight: 600; display: block; }
+.rig dt { font-family: var(--mono); font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: .06em; margin-top: 18px; }
+.rig dt:first-child { margin-top: 0; }
+.rig dd { margin: 6px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(5,6,8,.94); display: none; align-items: center; justify-content: center; padding: 4vh 4vw; cursor: zoom-out; }
+.lb.open { display: flex; }
+.lb img { max-width: 100%; max-height: 92vh; object-fit: contain; }
+@media (max-width: 900px) { .hobbies { grid-template-columns: 1fr; } }
+
 /* ---------- about ---------- */
 .about { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
 .portrait { position: relative; max-width: 440px; }
@@ -377,9 +405,56 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
   </div>
 </section>
 
-<section class="block contact" id="contact">
+<section class="block" id="hobbies">
   <div class="sec-head rv">
     <div class="sec-num">03</div>
+    <h2>Off the clock</h2>
+    <div class="mono">Cubes · paper · sim</div>
+  </div>
+  <p class="h-lede rv">Outside the car I have three main hobbies where small mistakes add up. A late brake point costs the lap. A fold that's a tenth of a millimetre off shows up as a gap much later in the model, and one lazy module keeps the whole thing from coming together. They take <em>all</em> of my attention, which is exactly why they're how I switch off from classes and clubs.</p>
+  <div class="hobbies">
+    <div class="hcard rv">
+      <h3>Cubing</h3>
+      <p class="quip">Watch me solve an 11x11!</p>
+      <div class="clip"><video src="hobbies/cubing-11x11.mp4" muted loop playsinline preload="none" aria-label="Time-lapse of an 11x11 cube being solved"></video></div>
+      <p class="mono small">Heavily sped up. The real thing took a lot longer.</p>
+      <ul class="stats">
+        <li><span>3x3</span><span class="mono">~15 s avg</span></li>
+        <li><span>4x4</span><span class="mono">~2 min avg</span></li>
+        <li><span>11x11</span><span class="mono">under an hour</span></li>
+      </ul>
+      <p class="note">The 3x3 and 4x4 are my main events. The 11x11 is mostly a novelty, but I've solved it in under an hour.</p>
+    </div>
+    <div class="hcard rv">
+      <h3>Origami</h3>
+      <p class="quip">Same patience as a carbon layup, way less resin.</p>
+      <div class="folds">
+        <figure><img loading="lazy" src="hobbies/origami-bear.jpg" alt="Grey origami bear standing on its hind legs"><figcaption><b>Bear</b>Quentin Trollip</figcaption></figure>
+        <figure><img loading="lazy" src="hobbies/origami-five-tetrahedra.jpg" alt="Small modular origami of five intersecting tetrahedra held in a hand"><figcaption><b>Five intersecting tetrahedra</b>Thomas Hull</figcaption></figure>
+        <figure><img loading="lazy" src="hobbies/origami-flower-tower.jpg" alt="Origami flower tower held in a hand"><figcaption><b>Flower tower</b>Chris K. Palmer</figcaption></figure>
+        <figure><img loading="lazy" src="hobbies/origami-bouquet.jpg" alt="Hand holding a bouquet of colourful paper flowers"><figcaption><b>Bouquet</b>A Mother's Day gift. Traditional designs and a few of my own.</figcaption></figure>
+      </div>
+      <p class="mono small">Everything but the bouquet is folded from published diagrams. Click a photo to see it full size.</p>
+    </div>
+    <div class="hcard rv">
+      <h3>Sim racing</h3>
+      <p class="quip">Cheaper than a real GT3. Barely.</p>
+      <dl class="rig">
+        <dt>GT3 · Assetto Corsa Competizione</dt>
+        <dd>BMW M4 GT3, Audi R8 GT3, Lexus RC F GT3</dd>
+        <dt>Drift · Assetto Corsa</dt>
+        <dd>BMW Z4, BMW E30, C7 Corvette</dd>
+      </dl>
+      <p class="note">GT3 keeps me honest. Turn in a quarter second late or miss a brake point and it adds up over the lap, so there's no corner where you can switch off. Drift is the fun one: sideways on purpose.</p>
+    </div>
+  </div>
+</section>
+
+<div class="lb" aria-hidden="true"><img alt=""></div>
+
+<section class="block contact" id="contact">
+  <div class="sec-head rv">
+    <div class="sec-num">04</div>
     <h2>Contact</h2>
     <div class="mono">Email is best</div>
   </div>
@@ -401,6 +476,19 @@ addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > innerHe
 // scroll reveals
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+// hobbies: play the cubing clip only while it's on screen (preload="none" keeps it off the network until then)
+const clip = document.querySelector('.clip video');
+new IntersectionObserver(([e]) => e.isIntersecting ? clip.play().catch(() => {}) : clip.pause(), { threshold: .25 }).observe(clip);
+
+// origami lightbox
+const lb = document.querySelector('.lb'), lbImg = lb.querySelector('img');
+const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+document.querySelectorAll('.folds figure').forEach(f => f.addEventListener('click', () => {
+  const im = f.querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt;
+  lb.classList.add('open'); document.body.style.overflow = 'hidden';
+}));
+lb.addEventListener('click', closeLb);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 </script>
 </body>
 </html>
