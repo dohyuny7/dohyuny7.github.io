@@ -20,16 +20,22 @@
   window.SLUG = new URLSearchParams(location.search).get('p');
   if (!PROJECTS.includes(SLUG)) location.replace('/#work');
   document.write('<base href="/' + SLUG + '/">');
+  // Show the short /<slug>/ link in the address bar: it's the one with this project's link-preview tags, and it redirects back here.
+  if (location.pathname === '/project.html') history.replaceState(history.state, '', '/' + SLUG + '/' + location.hash);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/_site-assets/style.css">
+<link rel="stylesheet" href="/_site-assets/drawing.css">
+<link rel="icon" href="/_site-assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/_site-assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/_site-assets/apple-touch-icon.png">
 <style>
 /* new palette on top of the existing writeup styles */
 :root {
   --bg: #0a0b0d; --surface: #111214; --surface-2: #15161a; --border: #24252a; --border-bright: #3a3b40;
-  --text: #ecebe6; --text-dim: #a9a79f; --text-faint: #4a4a48; --blue: #fdb515; --gold: #fdb515;
+  --text: #ecebe6; --text-dim: #a9a79f; --text-faint: #7a7a76; --blue: #fdb515; --gold: #fdb515;
   --ink: #ecebe6; --dim: #9b9a94; --line: #24252a;
   --display: 'Big Shoulders Display', sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
   --pad: clamp(20px, 4vw, 56px);
@@ -64,22 +70,48 @@ body::after {
 .pager a.next { text-align: right; }
 .foot { margin-top: 80px; padding: 24px var(--pad); border-top: 1px solid var(--line); color: var(--text-faint); display: flex; justify-content: space-between; }
 .foot a { color: var(--dim); }
+@media (max-width: 480px) { .nav-cv { display: none; } }
 @media (max-width: 640px) {
   .nav ul { gap: 14px; } .pager { grid-template-columns: 1fr; }
   /* keep a value with its unit; a wide table scrolls sideways instead of squeezing */
   .project-content table { display: block; overflow-x: auto; font-size: 14px; }
   .project-content td, .project-content th { white-space: nowrap; }
 }
+/* ---------- spec block: replaces the writeup's bold team/tools line under the H1 ---------- */
+.spec { margin: 1.4em 0 2.2em; border: 1px solid var(--line); overflow: hidden; font-family: var(--mono); }
+.spec dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0; }
+.spec dl > div, .spec-stats > div { box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }  /* inner grid lines; .spec clips the outer edge */
+.spec dl > div { padding: 12px 16px 14px; }
+.spec dt { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.spec dd { margin: 0; font-family: var(--serif, 'Source Serif 4', serif); font-size: 15px; line-height: 1.4; color: var(--ink); }
+.spec dd a { color: var(--gold); }
+.spec-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.spec-stats > div { padding: 18px 16px 16px; }
+.spec-stats b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 3.4vw, 46px); line-height: .95; color: var(--ink); }
+.spec-stats span { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+@media (max-width: 640px) {
+  .spec-stats { grid-auto-flow: row; }
+}
+
+/* ---------- figure numbers, like a drawing's callouts (the hero is unnumbered) ---------- */
+.project-content { counter-reset: fig; }
+.project-content p:has(> img) { counter-increment: fig; }
+.project-content p:has(> img)::after { content: "FIG. " counter(fig, decimal-leading-zero); display: block; margin-top: 8px; text-align: center; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--text-faint); }
+.project-content > p:first-child { counter-increment: none; }
+.project-content > p:first-child::after { content: none; }
+.project-content > p:first-child img { view-transition-name: hero; }
 </style>
 </head>
 <body>
 
+<a class="skip" href="#content">Skip to content</a>
 <nav class="nav mono">
   <a class="brand" href="/">Dohyun Yang<b>.</b></a>
   <ul>
     <li><a href="/#work">Work</a></li>
     <li><a href="/#about">About</a></li>
     <li><a href="/#contact">Contact</a></li>
+    <li class="nav-cv"><a href="/dohyun-yang-resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
   </ul>
 </nav>
 
@@ -91,7 +123,13 @@ body::after {
 
 <div class="pager mono" id="pager"></div>
 
-<footer class="foot mono"><span>© Dohyun Yang</span><a href="mailto:dohyuny@berkeley.edu">dohyuny@berkeley.edu</a></footer>
+<footer class="tblock">
+  <div><span>Drawn by</span><b>Dohyun Yang</b></div>
+  <div><span>Title</span><b id="tb-title">Project</b></div>
+  <div><span>Rev</span><b class="num">2026.12</b></div>
+  <div><span>Sheet</span><b class="num" id="tb-sheet"></b></div>
+  <div class="tb-links"><span>Contact</span><a href="mailto:dohyuny@berkeley.edu">Email</a><a href="https://www.linkedin.com/in/dohyun-yang-54b6a2283/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/dohyuny7" target="_blank" rel="noopener">GitHub</a><a href="/dohyun-yang-resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
+</footer>
 
 <script>
   document.getElementById('content').setAttribute('data-md', './' + SLUG + '.md');
@@ -100,6 +138,44 @@ body::after {
   document.getElementById('pager').innerHTML =
     '<a href="/project.html?p=' + prev + '"><span>← Previous</span><b>' + TITLES[prev] + '</b></a>' +
     '<a class="next" href="/project.html?p=' + next + '"><span>Next →</span><b>' + TITLES[next] + '</b></a>';
+  document.getElementById('tb-title').textContent = TITLES[SLUG];
+  document.getElementById('tb-sheet').textContent = (i + 2) + ' of ' + (PROJECTS.length + 1);
+
+  // Hero shown before the markdown arrives, so the tile-to-hero page transition has something to land on.
+  // Must match each writeup's first image line.
+  const HERO = {
+    'aero-validation': 'figures/whisker-hero.jpg', 'cornering-cfd': 'figures/streamlines-hero.png',
+    'fw-mounting-position-study': 'figures/car-nose-photo.jpg', 'radiator-characterization': 'figures/geometry-radiators.png',
+    'navier-stokes-solver': 'figures/01-validation.png', 'composites-manufacturing': 'figures/08-cured-elements-2-3.jpg' };
+  if (HERO[SLUG]) document.getElementById('content').innerHTML = '<p><img src="' + HERO[SLUG] + '" alt=""></p>';
+
+  // Spec block under the title: [label, value] cells, then three headline numbers. Values come from each writeup.
+  const SPEC = {
+    'aero-validation': { cells: [['Team', 'Berkeley Formula Racing · B26'], ['Method', 'Oil flow and tufts on track at competition speed, compared with full-car CFD'], ['Tools', 'Fluorescent oil-flow mix, yarn tufts, onboard GoPro, STAR-CCM+'], ['Role', 'Ran both tests and the CFD comparison']],
+      stats: [['3 of 3', 'methods place the attached band at roughly the same span station']] },
+    'cornering-cfd': { cells: [['Team', 'Berkeley Formula Racing · B26'], ['Tools', 'Simcenter STAR-CCM+, team lap sim'], ['Setup', 'Full-car steady RANS (k-ω SST), rotating reference frame, 131M cells'], ['Role', 'Built with Yankang Liu; I did the mesh refinement, debugging and the B26 baseline']],
+      stats: [['89%', 'of straight-line downforce coefficient (ClA) kept mid-corner'], ['−21%', 'undertray downforce mid-corner, the biggest loss'], ['2 cm', 'forward shift in center of pressure']] },
+    'fw-mounting-position-study': { cells: [['Team', 'Berkeley Formula Racing · B26'], ['Tools', 'Simcenter STAR-CCM+'], ['Setup', 'Half-car RANS, 37M cells, 7 heights at 0.125" steps'], ['Role', 'Ran all seven positions; picked the race setting']],
+      stats: [['−26%', 'undertray downforce in the last step down, −0.250" to −0.375"'], ['−0.125"', 'chosen height, run for the rest of competition']] },
+    'radiator-characterization': { cells: [['Team', 'Berkeley Formula Racing · B26'], ['Tools', 'Simcenter STAR-CCM+, wind tunnel data'], ['Model', 'Darcy-Forchheimer porous region from wind tunnel pressure-drop data'], ['Role', 'Data reduction and the CFD model; tunnel test by Yankang Liu and classmates']],
+      stats: [['+3.5%', 'total downforce once the radiators are modeled'], ['<2%', 'change on the rear wing, against an earlier ~15% estimate']] },
+    'navier-stokes-solver': { cells: [['Project', 'Independent'], ['Stack', 'Python: NumPy/SciPy, CuPy, PyTorch'], ['Method', 'SIMPLE, QUICK convection, staggered MAC grid'], ['Code', '<a href="https://github.com/dohyuny7/navier-stokes-ml" target="_blank" rel="noopener">navier-stokes-ml on GitHub</a>']],
+      stats: [['4–13×', 'fewer iterations with the ML warm start'], ['5×', 'faster pressure solve from cached LU']] },
+    'hpc-pipeline': { cells: [['Team', 'Berkeley Formula Racing'], ['Stack', 'Python, aiohttp, asyncssh'], ['Runs on', 'Oracle Cloud VM + Sabalcore HPC'], ['Role', 'Built it and maintain it']],
+      stats: [['10', 'engineers running CFD through it'], ['~140', 'simulations this season'], ['20,000+', 'core-hours used']] },
+    'composites-manufacturing': { cells: [['Team', 'Berkeley Formula Racing · B27'], ['Parts', 'Front wing elements'], ['Process', 'Wet layup, symmetric 0/45 sandwich with a foam core, vacuum-bag cure'], ['Tools', 'ShopSabre CNC, Duratec primer, Rohacell core, orbital sander']],
+      stats: [['100+', 'hours of mold prep, layup and finishing']] },
+  };
+  window.buildSpec = function (root) {
+    const meta = root.querySelector('h1 + p');
+    const d = SPEC[SLUG];
+    if (!d || !meta || !meta.firstElementChild || meta.firstElementChild.tagName !== 'STRONG') return;
+    const box = document.createElement('section');
+    box.className = 'spec';
+    box.innerHTML = '<dl>' + d.cells.map(c => '<div><dt>' + c[0] + '</dt><dd>' + c[1] + '</dd></div>').join('') + '</dl>' +
+      '<div class="spec-stats">' + d.stats.map(c => '<div><b>' + c[0] + '</b><span>' + c[1] + '</span></div>').join('') + '</div>';
+    meta.replaceWith(box);
+  };
 </script>
 <script src="/_site-assets/marked.min.js"></script>
 <script src="/_site-assets/site.js"></script>
@@ -107,6 +183,7 @@ body::after {
   // After site.js renders the writeup: send cross-project links to this template.
   new MutationObserver(() => {
     const el = document.getElementById('content');
+    buildSpec(el);
     el.querySelectorAll('a[href]').forEach(a => {
       const m = a.getAttribute('href').match(/^\.\.\/([a-z-]+)\/index\.html/);
       if (m && PROJECTS.includes(m[1])) a.setAttribute('href', '/project.html?p=' + m[1]);

@@ -14,6 +14,17 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": "Dohyun Yang", "url": "https://dohyuny7.github.io/",
+ "jobTitle": "Lead Aerodynamics Engineer", "worksFor": {"@type": "SportsTeam", "name": "Berkeley Formula Racing"},
+ "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of California, Berkeley"},
+ "knowsAbout": ["Computational fluid dynamics", "Aerodynamics", "Formula SAE", "STAR-CCM+", "Machine learning"],
+ "sameAs": ["https://www.linkedin.com/in/dohyun-yang-54b6a2283/", "https://github.com/dohyuny7"]}
+</script>
+<link rel="icon" href="/_site-assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/_site-assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/_site-assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/_site-assets/drawing.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -22,7 +33,8 @@
   --bg: #0a0b0d;
   --ink: #ecebe6;
   --dim: #9b9a94;
-  --faint: #4a4a48;
+  --faint: #4a4a48;       /* decoration only: outlines, ticks */
+  --faint-text: #7a7a76;  /* smallest text; 4.5:1 on --bg */
   --line: #24252a;
   --gold: #fdb515;
   --gold-deep: #c98a00;
@@ -52,6 +64,7 @@ body::after {
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--pad); transition: background .4s, padding .4s; }
 .nav.solid { background: rgba(10,11,13,.82); backdrop-filter: blur(10px); padding-block: 12px; border-bottom: 1px solid var(--line); }
 .nav .brand { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 480px) { .nav-cv { display: none; } }
 @media (max-width: 380px) { .nav .brand { font-size: 18px; } .nav ul { gap: 12px !important; } }
 .nav .brand b { color: var(--gold); }
 .nav ul { display: flex; gap: 28px; list-style: none; }
@@ -101,6 +114,9 @@ section.block { padding: clamp(72px, 10vh, 120px) var(--pad); max-width: 1440px;
 .sec-num { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--faint); }
 .sec-head h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 4.2vw, 58px); line-height: .9; }
 .sec-head .mono { color: var(--dim); }
+.sec-head { position: relative; }
+.sec-head::before, .sec-head::after { content: ""; position: absolute; bottom: -5px; width: 1px; height: 9px; background: var(--faint); }  /* dimension-line ticks */
+.sec-head::before { left: 0; } .sec-head::after { right: 0; }
 
 /* ---------- work grid ---------- */
 .work { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; grid-auto-flow: dense; }
@@ -155,7 +171,7 @@ section.block { padding: clamp(72px, 10vh, 120px) var(--pad); max-width: 1440px;
 .hcard h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; }
 .quip { font-family: var(--serif); font-style: italic; color: var(--gold); margin: 8px 0 20px; font-size: 18px; }
 .hcard .note { color: var(--dim); font-size: 15px; margin-top: 14px; }
-.hcard .mono.small { font-size: 12px; color: var(--faint); margin-top: 10px; }
+.hcard .mono.small { font-size: 12px; color: var(--faint-text); margin-top: 10px; }
 .clip { aspect-ratio: 4/3; overflow: hidden; background: #000; }
 .clip video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; filter: brightness(.85); }  /* 4:3 box trims the keyboard off the top of the frame */
 .stats { margin-top: 16px; border-top: 1px solid var(--line); }
@@ -193,9 +209,8 @@ section.block { padding: clamp(72px, 10vh, 120px) var(--pad); max-width: 1440px;
 .contact a.mail { display: inline-block; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 6.5vw, 104px); line-height: .9; position: relative; }
 .contact a.mail::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 6px; width: 100%; background: var(--gold); transform: scaleX(.12); transform-origin: left; transition: transform .6s cubic-bezier(.2,.8,.1,1); }
 .contact a.mail:hover::after { transform: scaleX(1); }
-.contact .links { display: flex; gap: 32px; margin-top: 40px; color: var(--dim); }
+.contact .links { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 40px; color: var(--dim); }
 .contact .links a:hover { color: var(--gold); }
-footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var(--faint); display: flex; justify-content: space-between; }
 
 /* ---------- reveal ---------- */
 .rv { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.1,1); }
@@ -223,12 +238,14 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
 </head>
 <body>
 
+<a class="skip" href="#work">Skip to content</a>
 <nav class="nav mono">
   <a class="brand" href="#">Dohyun Yang<b>.</b></a>
   <ul>
     <li><a href="#work">Work</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="nav-cv"><a href="/dohyun-yang-resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
   </ul>
 </nav>
 
@@ -416,9 +433,9 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
     <div class="hcard rv">
       <h3>Cubing</h3>
       <p class="quip">Watch me solve an 11x11!</p>
-      <div class="clip"><video src="hobbies/cubing-11x11.mp4" muted loop playsinline preload="none" aria-label="Time-lapse of an 11x11 cube being solved"></video></div>
+      <div class="clip"><video src="hobbies/cubing-11x11.mp4" poster="hobbies/cubing-11x11-poster.jpg" muted loop playsinline preload="none" aria-label="Time-lapse of an 11x11 cube being solved"></video></div>
       <p class="mono small">Heavily sped up. The real thing took a lot longer.</p>
-      <ul class="stats">
+      <ul class="stats num">
         <li><span>3x3</span><span class="mono">~15 s avg</span></li>
         <li><span>4x4</span><span class="mono">~2 min avg</span></li>
         <li><span>11x11</span><span class="mono">under an hour</span></li>
@@ -461,11 +478,20 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
   <a class="mail rv" href="mailto:dohyuny@berkeley.edu">Say hello →</a>
   <div class="links mono rv">
     <a href="mailto:dohyuny@berkeley.edu">dohyuny@berkeley.edu</a>
+    <a href="https://www.linkedin.com/in/dohyun-yang-54b6a2283/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/dohyuny7" target="_blank" rel="noopener">GitHub</a>
+    <a href="/dohyun-yang-resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
   </div>
 </section>
 
-<footer class="mono"><span>© Dohyun Yang</span><a href="mailto:dohyuny@berkeley.edu">dohyuny@berkeley.edu</a></footer>
+<!-- REV is set by hand when the site changes. SHEET: landing is 1, projects are 2-8 in PROJECTS order. -->
+<footer class="tblock">
+  <div><span>Drawn by</span><b>Dohyun Yang</b></div>
+  <div><span>Title</span><b>Portfolio · Index</b></div>
+  <div><span>Rev</span><b class="num">2026.12</b></div>
+  <div><span>Sheet</span><b class="num">1 of 8</b></div>
+  <div class="tb-links"><span>Contact</span><a href="mailto:dohyuny@berkeley.edu">Email</a><a href="https://www.linkedin.com/in/dohyun-yang-54b6a2283/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/dohyuny7" target="_blank" rel="noopener">GitHub</a><a href="/dohyun-yang-resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
+</footer>
 
 <script src="_site-assets/smoke.js"></script>
 <script>
@@ -483,12 +509,32 @@ new IntersectionObserver(([e]) => e.isIntersecting ? clip.play().catch(() => {})
 // origami lightbox
 const lb = document.querySelector('.lb'), lbImg = lb.querySelector('img');
 const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+document.querySelectorAll('.folds figure').forEach(f => {
+  f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Enlarge: ' + f.querySelector('img').alt);
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.click(); } });
+});
 document.querySelectorAll('.folds figure').forEach(f => f.addEventListener('click', () => {
   const im = f.querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt;
   lb.classList.add('open'); document.body.style.overflow = 'hidden';
 }));
 lb.addEventListener('click', closeLb);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+// page transition: the tile photo and the project hero share a view-transition name for one navigation
+const tileImg = slug => document.querySelector('a.tile[href$="p=' + slug + '"] img.a');
+const slugOf = url => { const m = url && url.match(/project\.html\?p=([a-z-]+)|\/([a-z-]+)\/(?:[?#].*)?$/); return m && (m[1] || m[2]); };
+addEventListener('pageswap', e => {
+  const img = e.viewTransition && tileImg(slugOf(e.activation && e.activation.entry.url));
+  if (img) img.style.viewTransitionName = 'hero';
+});
+addEventListener('pageshow', () => document.querySelectorAll('.tile img.a').forEach(i => i.style.viewTransitionName = ''));
+addEventListener('pagereveal', e => {
+  const img = e.viewTransition && tileImg(slugOf(navigation.activation && navigation.activation.from && navigation.activation.from.url));
+  if (!img) return;
+  const r = img.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;  // coming back to a tile that's off screen: plain fade
+  img.style.viewTransitionName = 'hero';
+  e.viewTransition.finished.finally(() => img.style.viewTransitionName = '');
+});
 </script>
 </body>
 </html>

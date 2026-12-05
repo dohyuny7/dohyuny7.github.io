@@ -2,7 +2,7 @@
 
 **Berkeley Formula Racing - Python, aiohttp, asyncssh - Oracle Cloud + Sabalcore**
 
-BFR runs CFD on Sabalcore, an external HPC provider, via a 60,000-core-hour sponsorship I secured for the 2026 season alongside a STAR-CCM+ Power-on-Demand license. Getting a job from a teammate's laptop onto that cluster, and a result back, is a problem that, for most teams, means SSH, PBS scripting, and manual file transfer, which places a long overhead on any CFD and becomes a tedious task for anyone who isn't already comfortable on the command line. I built and now maintain the tool that allows anyone on our team to submit a job, monitor it, and download the result, all within an hour.
+BFR runs CFD on Sabalcore, an external HPC provider, via an 80,000-core-hour sponsorship I secured for the 2026 season alongside a STAR-CCM+ Power-on-Demand license. Getting a job from a teammate's laptop onto that cluster, and a result back, is a problem that, for most teams, means SSH, PBS scripting, and manual file transfer, which places a long overhead on any CFD and becomes a tedious task for anyone who isn't already comfortable on the command line. I built and now maintain the tool that allows anyone on our team to submit a job, monitor it, and download the result, all within an hour.
 
 ## Rebuild
 
