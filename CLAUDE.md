@@ -4,9 +4,17 @@ Static GitHub Pages site (`.nojekyll`, no build step). Push to `main` = deploy t
 
 ## Layout
 
-- `index.html` — landing page (bio, headshot at `_site-assets/headshot.jpg`).
-- `projects.html` — card grid. Each card is hand-written HTML: image, tag, title, 1–2 sentence blurb. Card images are cropped to 4:3 to fill the card, so point them at an unpadded figure (no baked-in margins). Unfinished projects use `card card-pending`.
-- `<project>/index.html` — identical shell for every project; only `<title>`, `<meta name="description">` and `data-md="./<project>.md"` differ.
+- `index.html` — landing page:
+  - interactive smoke-rake hero (`_site-assets/smoke.js`, images in `_site-assets/hero/`)
+  - Work tiles (`#work`), each a photo plus a CFD image, linking to `project.html?p=<project>`
+  - About section, with the headshot at `_site-assets/headshot.jpg`
+- `project.html?p=<project>` — the project page used by the landing page. It renders `<project>/<project>.md` in the
+  new style. The project list and the prev/next titles are `PROJECTS` and `TITLES` in that file.
+- `projects.html` and the `<project>/index.html` shells are the old design. They are kept so existing links keep
+  working, and the landing page no longer links to them.
+- `_mock/` is local-only (git-ignored). It holds the hero's design notes and `HANDOFF.md`. The live copies are the
+  root files above, so edit those.
+- `<project>/index.html` — old-design shell per project; only `<title>`, `<meta name="description">` and `data-md="./<project>.md"` differ.
 - `<project>/<project>.md` — the writeup. `_site-assets/site.js` fetches it and renders it with `marked`.
 - `<project>/figures/` — images and video for that project.
 - `site-manifest.md` — project order and status (source of truth). `README.md` is an older working-notes file and partly stale (old `writeup.md` naming).
@@ -40,7 +48,7 @@ Static GitHub Pages site (`.nojekyll`, no build step). Push to `main` = deploy t
 
    ## Result   (the decision or outcome it drove)
    ```
-4. Add or update the card in `projects.html` (move it out of `card-pending` when done); update `site-manifest.md` status.
+4. Add or update its tile in `index.html` `#work`, and add the slug to `PROJECTS` and `TITLES` in `project.html`. Keep the old card in `projects.html` in step. Update `site-manifest.md` status.
 5. Preview: `preview_start` with the `site` config in `.claude/launch.json` (port 8780; 8765 is taken by another app). Markdown is fetched, so `file://` won't work.
 
 ## Writing voice

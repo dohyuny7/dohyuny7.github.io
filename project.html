@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dohyun Yang</title>
+<script>
+  // One page renders any project's markdown. The <base> makes the writeup's relative figure paths resolve.
+  window.PROJECTS = ['aero-validation', 'cornering-cfd', 'fw-mounting-position-study', 'radiator-characterization', 'navier-stokes-solver', 'hpc-pipeline', 'composites-manufacturing'];
+  window.SLUG = new URLSearchParams(location.search).get('p');
+  if (!PROJECTS.includes(SLUG)) location.replace('/#work');
+  document.write('<base href="/' + SLUG + '/">');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_site-assets/style.css">
+<style>
+/* new palette on top of the existing writeup styles */
+:root {
+  --bg: #0a0b0d; --surface: #111214; --surface-2: #15161a; --border: #24252a; --border-bright: #3a3b40;
+  --text: #ecebe6; --text-dim: #a9a79f; --text-faint: #4a4a48; --blue: #fdb515; --gold: #fdb515;
+  --ink: #ecebe6; --dim: #9b9a94; --line: #24252a;
+  --display: 'Big Shoulders Display', sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --pad: clamp(20px, 4vw, 56px);
+}
+body { background: var(--bg); }
+body::after {
+  content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 100; opacity: .06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.nav { position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); background: rgba(10,11,13,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav a { color: var(--ink); }
+.nav .brand { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: .02em; text-transform: uppercase; }
+.nav .brand b { color: var(--gold); }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav ul a:hover, .back:hover { color: var(--gold); }
+.back { display: inline-block; color: var(--dim); margin: 36px 0 18px; }
+
+.project-content { max-width: 860px; }
+.project-content > p:first-child img { width: 100%; max-height: 62vh; object-fit: cover; border: 0; clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%); cursor: zoom-in; }
+.project-content h1 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 5.4vw, 72px); line-height: .9; letter-spacing: .005em; margin-top: .5em; }
+.project-content h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: .01em; border-top: 1px solid var(--line); padding-top: .9em; margin-top: 1.8em; }
+.project-content h2::before { content: "// "; color: var(--gold); font-family: var(--mono); font-size: .5em; vertical-align: .35em; }
+.project-content a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.project-content table th { color: var(--gold); }
+
+.pager { max-width: 860px; margin: 80px auto 0; padding: 0 var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pager a { border: 1px solid var(--line); padding: 20px 22px; color: var(--ink); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); transition: border-color .3s; }
+.pager a:hover { border-color: var(--gold); }
+.pager a span { display: block; color: var(--dim); margin-bottom: 6px; }
+.pager a b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1; }
+.pager a.next { text-align: right; }
+.foot { margin-top: 80px; padding: 24px var(--pad); border-top: 1px solid var(--line); color: var(--text-faint); display: flex; justify-content: space-between; }
+.foot a { color: var(--dim); }
+@media (max-width: 640px) { .nav ul { gap: 14px; } .pager { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="nav mono">
+  <a class="brand" href="/">Dohyun Yang<b>.</b></a>
+  <ul>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="wrap"><a class="back mono" href="/#work">← All work</a></div>
+
+<main id="content" class="project-content wrap">
+  <div class="loading-state">Loading…</div>
+</main>
+
+<div class="pager mono" id="pager"></div>
+
+<footer class="foot mono"><span>© Dohyun Yang</span><a href="mailto:dohyuny@berkeley.edu">dohyuny@berkeley.edu</a></footer>
+
+<script>
+  document.getElementById('content').setAttribute('data-md', './' + SLUG + '.md');
+  const TITLES = { 'aero-validation': 'Rear wing flow visualization', 'cornering-cfd': 'Cornering CFD', 'fw-mounting-position-study': 'Front wing mounting position', 'radiator-characterization': 'Radiator porous model', 'navier-stokes-solver': 'Navier–Stokes solver', 'hpc-pipeline': 'BFR HPC job relay', 'composites-manufacturing': 'Composites' };
+  const i = PROJECTS.indexOf(SLUG), prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
+  document.getElementById('pager').innerHTML =
+    '<a href="/project.html?p=' + prev + '"><span>← Previous</span><b>' + TITLES[prev] + '</b></a>' +
+    '<a class="next" href="/project.html?p=' + next + '"><span>Next →</span><b>' + TITLES[next] + '</b></a>';
+</script>
+<script src="/_site-assets/marked.min.js"></script>
+<script src="/_site-assets/site.js"></script>
+<script>
+  // After site.js renders the writeup: send cross-project links to this template.
+  new MutationObserver(() => {
+    const el = document.getElementById('content');
+    el.querySelectorAll('a[href]').forEach(a => {
+      const m = a.getAttribute('href').match(/^\.\.\/([a-z-]+)\/index\.html/);
+      if (m && PROJECTS.includes(m[1])) a.setAttribute('href', '/project.html?p=' + m[1]);
+    });
+  }).observe(document.getElementById('content'), { childList: true, subtree: true });
+</script>
+</body>
+</html>
