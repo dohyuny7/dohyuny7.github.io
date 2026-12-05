@@ -4,17 +4,17 @@
 
 **Berkeley Formula Racing - B26 - On-track testing at competition speed**
 
-I conducted two independent flow visualization methods on the B26 rear wing flaps (elements 2 and 3), both run on track at full competition speed: surface oil flow visualization, and yarn tufts filmed from an onboard rearward-facing GoPro camera. The flow-viz is a fluorescent mixture of kerosene oil and pigment applied on test sections before running the car, where local shear streaks it in the direction of flow. Regions with clean, near-invisible streaks mark high-shear attached flow, while pooling or splotching marks low shear separated flow. The tufts show the direction and quality of flow in real time. Between them, and analyzed against CFD, they identify the same spanwise structure three different ways. In one case, putting them together also identified the mechanism behind a pattern that neither method could explain on its own.
+I conducted two independent flow visualization methods on the two B26 rear wing flaps (flap 1 and flap 2, counted up from the mainplane), both run on track at full competition speed: surface oil flow visualization, and yarn tufts filmed from an onboard rearward-facing GoPro camera. The flow-viz is a fluorescent mixture of kerosene oil and pigment applied on test sections before running the car, where local shear streaks it in the direction of flow. Regions with clean, near-invisible streaks mark high-shear attached flow, while pooling or splotching marks low shear separated flow. The tufts show the direction and quality of flow in real time. Between them, and analyzed against CFD, they identify the same spanwise structure three different ways.
 
 ## The spanwise structure
 
-Full-car CFD shows the flow varying strongly across span in the rear wing and driver-head regions. Near the swan-neck mounts (first image) the flow stays relatively well attached, and the streamlines are straight and organized. On the midplane (second image), in the wake of the driver's head, a closed recirculation bubble forms, visible as a tight vortex core. And near the endplates (third image), a secondary vortex core forms, this time higher up and closer to the first flap.
+Full-car CFD shows the flow varying strongly across span in the rear wing and driver-head regions. Near the swan-neck mounts (first image) the flow stays relatively well attached, and the streamlines are straight and organized. Closer to the centerline at y = −0.10 m (second image), in the wake of the driver's head, a closed recirculation bubble forms, visible as a tight vortex core. And near the endplates (third image), a secondary vortex core forms, this time higher up and closer to the first flap.
 
 ![CFD velocity field near the swan-neck station, attached flow](figures/velocity-y-0.20.png)
-![CFD velocity field on the midplane, recirculation behind the driver head](figures/velocity-y-0.10.png)
+![CFD velocity field at y = −0.10 m, recirculation behind the driver head](figures/velocity-y-0.10.png)
 ![CFD velocity field near the endplate, recirculation from endplate interference](figures/velocity-y-0.40.png)
 
-Analyzing slices across the span, the pattern is: recirculation reaching up to flap 1 at roughly y=-0.1 (behind the driver's head) and again at y=-0.4 (near the endplate), with a clean band between them at y=-0.2 showing very strong attachment.
+Analyzing slices across the span, the pattern is: recirculation reaching up to flap 1 at roughly y = −0.10 m (behind the driver's head) and again at y = −0.40 m (near the endplate), with a clean band between them at y = −0.20 m showing very strong attachment.
 
 Both experimental methods find that same band independently.
 
@@ -27,13 +27,13 @@ Both experimental methods find that same band independently.
 
 Across the full clip, tufts nearest and directly behind the swan necks stay flat and attached for the entire run and never separate once. Directly behind the driver's head, between the swan necks, the tufts move constantly, consistent with the recirculation bubble CFD predicts at that station.
 
-Further outboard toward the endplates, the picture is more interesting: tufts stay attached through straight-line sections but separate in corners. The current straight-line CFD model cannot fully confirm this match, since streamlines close to the mainplane at the y=-0.4 slice are relatively well-behaved (recirculation is displaced in the +Z direction), so this remains an open finding. The footage demonstrates a strong corner-dependent flow state that a straight-line simulation has no way to predict. Future iterations on trackside testing would involve a direct comparison against a cornering simulation.
+Further outboard toward the endplates, the picture is more interesting: tufts stay attached through straight-line sections but separate in corners. The current straight-line CFD model cannot fully confirm this match, since streamlines close to the mainplane at the y = −0.40 m slice are relatively well-behaved (recirculation is displaced in the +Z direction), so this remains an open finding. The footage demonstrates a strong corner-dependent flow state that a straight-line simulation has no way to predict. Future iterations on trackside testing would involve a direct comparison against a cornering simulation.
 
 ## Oil-flow, pressure side
 
 ![Rear wing flaps, pressure side](figures/flowviz-pressure.jpg "right")
 
-Flap 2 (topmost element) is mostly  clean, with minimal clumps and pooling, and is consistent spanwise and chordwise.
+Flap 2 (topmost element) is mostly clean, with minimal clumps and pooling, and is consistent spanwise and chordwise.
 
 Flap 1 (between flap 2 and the mainplane) shows more structure. There are two or three vertical clumps on either side near mid-span, directly behind the driver's head and slightly outboard. There is also a large patch near the endplate. Additionally, there is a clear gap between the mid-span clumps and the outboard patch, and that gap sits at the spanwise station where CFD shows clean flow. The oil-flow, the tufts, and the CFD all place the attached band in roughly the same Y location.
 
@@ -57,8 +57,8 @@ The mechanism is the same one behind the pressure-side clumps: streamwise vortex
 
 What does not yet match is the scale. CFD resolves roughly six or seven distinct vortex legs across the span, unevenly spaced and clustered mainly behind the driver's head and near endplates. The real wing shows around thirteen, closely and evenly spaced streaks running almost uniformly across the entire span, a much finer spatial wavelength than anything in the simulation. Our straightline CFD simulation resolved the correct physics and the right general location, but the real flow is shedding vortices at a spacing the simulation is not able to fully capture. 
 
-A likely explanation is that this is a steady state RANS limitation rather than a modeling error. Evenly-spaced spanwise instability is an inherently unsteady feature, and a steady solver tends to only resolve larger, discrete structures tied to explicit geometric features, in this case the driver's head, rather than a fine, regular pattern across a mostly uniform span. Confirming this would require a much finer mesh or an unsteady simulation. 
+A likely explanation is that this is a steady state RANS limitation rather than a modeling error. Evenly-spaced spanwise instability is an inherently unsteady feature, and a steady solver tends to only resolve larger, discrete structures tied to explicit geometric features, in this case the driver's head, rather than a fine, regular pattern across a mostly uniform span. Confirming this would require a much finer mesh or an unsteady simulation. Another possibility is laminar-to-turbulent transition. The flaps run at chord Reynolds numbers on the order of 10⁵, where transition effects can be large, and k-ω SST treats the boundary layer as fully turbulent everywhere. A run with a transition model (γ-Reθ) would test that. The vortex count also depends on the Q threshold, so I'd check it at a second threshold before reading much into six or seven versus thirteen.
 
 ## Why testing matters
 
-On-track testing is the only qualitative method we utilize to correlate CFD findings with real-life results; our CFD is only as useful as how accurately it represents the air around our car. The spanwise result is our strongest confirmation: strong recirculation behind the driver's head, an attached band outboard of it, separation near the endplate, all identified independently in CFD, tufts, and flow-viz. The vortex correlation then goes a step further by identifying the physical mechanism causing the streaking pattern on both pressure and suction side surfaces. The remaining discrepancy (spacing uniformity) now highlights the next specific question to look into, whether through an unsteady RANS simulation or a study specifically for resolving finer vortices.  
+Flow visualization on track is our only check of CFD against the real car, and it's qualitative. The spanwise result is our strongest confirmation: strong recirculation behind the driver's head, an attached band outboard of it, separation near the endplate, all identified independently in CFD, tufts, and flow-viz. The vortex correlation then goes a step further by identifying the physical mechanism causing the streaking pattern on both pressure and suction side surfaces. The remaining discrepancy (spacing uniformity) now highlights the next specific question to look into, whether through an unsteady RANS simulation or a study specifically for resolving finer vortices.  

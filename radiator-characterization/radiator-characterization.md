@@ -50,7 +50,7 @@ I then added each radiator to the full-car model as a porous region with these c
 
 ## Result
 
-To see what the radiators actually change, I ran the B26 straight-line case twice with identical geometry and mesh settings, once with the porous regions and once without. Both are half-car runs with a symmetry plane at 15 m/s, so the forces below are for half the car and one radiator. Downforce is positive.
+To see what the radiators actually change, I ran the B26 straight-line case twice with identical geometry and mesh settings, once with the porous regions and once without. Both are half-car runs with a symmetry plane at 15 m/s, with the ground moving at freestream speed and the wheels as rotating walls, so the forces below are for half the car and one radiator. Downforce is positive.
 
 | | No radiator | Radiator | Change |
 |---|---|---|---|
@@ -61,7 +61,7 @@ To see what the radiators actually change, I ran the B26 straight-line case twic
 | **Total downforce** | **207.9 N** | **215.1 N** | **+3.5%** |
 | Total drag | 95.0 N | 95.2 N | +0.2% |
 
-Doubled to full car, ClA goes from 3.02 to 3.12. The center of pressure moves back by about a centimeter (0.78 to 0.79 m behind the front axle), and the radiator passes 0.4 kg/s of air with a 30 Pa pressure drop across the core.
+Doubled to full car, ClA goes from 3.02 to 3.12. These two runs are a matched pair, separate from the straight-line baseline on the [cornering page](../cornering-cfd/) (ClA 3.10), so compare the change within each page rather than absolute values across pages. The center of pressure moves back by about a centimeter (0.78 to 0.79 m behind the front axle), and the radiator passes 0.4 kg/s of air with a 30 Pa pressure drop across the core.
 
 This was not what I expected. An earlier with/without comparison, made before the geometry was matched, put the effect mostly on the rear wing at around 15%. With matched runs the rear wing moves by less than 2%. The radiators add about 3.5% to total downforce and almost nothing to drag, and most of the gain is on the undertray and body.
 
@@ -88,10 +88,10 @@ The model is now the team's standard cooling boundary condition for full-car run
 
 The test was cold flow only: room-temperature air through a core with no coolant running. On the car, hot coolant heats the air as it passes through, which changes its density and viscosity. None of that is in this model.
 
-There were no seals between the radiator and the tunnel walls, so some air went around the core instead of through it. That probably makes the measured resistance read a little low.
+The biggest open question is which velocity the fit uses. The report's u is the tunnel speed, while STAR-CCM+ expects the speed through the core face. The core covered only about 41% of the test section, and with no seals some air went around it instead of through it, so the two speeds can differ a lot and the resistance may be well off, not just a little low. A quick check points the same way: B corresponds to a loss coefficient K = 2B/ρ ≈ 0.49, which is low for a finned radiator core. I want to compare against a published core curve before putting much weight on the +3.5%.
 
 The angled runs (all at the 11" height) show B ranging from 0.153 to 0.421 Pa·s²/m² across ±15°, so the loss depends a lot on how the radiator sits relative to the incoming flow. The model uses the 0° value regardless of the radiator's actual mounting angle on the car.
 
-The drag total only sums forces on solid walls. The porous region takes momentum out of the air without being a wall, so its own resistance may not be in that number at all, which would explain why drag barely moves. I still need to check how our force report handles it.
+The drag total only sums forces on solid walls. The porous region takes momentum out of the air without being a wall, so its own resistance may not be in that number at all, which would explain why drag barely moves. A hand estimate puts a ceiling on it: the core passes 0.4 kg/s at about 10 m/s through the face, which means a face area near 0.033 m², and 30 Pa across that is roughly 1 N per radiator, about 1% of the half-car drag. So even if the force report misses it entirely, the drag conclusion holds.
 
 I also haven't run the porous region on its own in a duct to check that it reproduces the measured ΔP vs u curve. That would be the quickest way to rule out a setup error on the CFD side. Past that, the real validation would be pressure taps on either side of the radiator on the car itself, which would also cover the hot-coolant case.

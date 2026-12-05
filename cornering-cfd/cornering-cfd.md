@@ -75,6 +75,8 @@ Separation near the endplate is consistent with what the tufts showed on track. 
 
 The refinement zones are mostly hand-drawn splines from our first attempts. They work, but nobody has checked how sensitive the result is to their size and shape. The domain is also half the size recommended in the reference we based it on, chosen to keep the cell count manageable. Both need a proper sensitivity study before the absolute numbers carry much weight. The straight-line comparison isn't perfectly like-for-like either: the two runs share a base mesh size but use different domains, and one is half-car with a symmetry plane.
 
+Skidpad is also the corner where aero matters least. At 10.179 m/s, a full-car ClA of 2.75 is only about 175 N of downforce. The faster corners on the endurance track are where these losses cost the most, so those radii are the ones to run next.
+
 This is one radius at one speed, with one set of vehicle attitude values, and those values come from the B25 lap sim data applied to B26 geometry. Real corners vary, and a steady solver can't capture corner entry or exit.
 
 ## What's next

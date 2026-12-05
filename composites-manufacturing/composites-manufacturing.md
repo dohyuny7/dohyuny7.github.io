@@ -36,6 +36,6 @@ A layer of peel ply goes directly over the part, under the breather and bag, so 
 
 ![Cured and finished element 1](figures/07-cured-element-1.jpg "right square y35")
 
-After demolding, the part gets a quick finish sand at 1500 and 2000 grit, a coat of wax, and two coats of clear. Elements 2 and 3 (first image) came out the cleanest; they're usually the first parts people notice on the car.
+After demolding, the part gets a quick finish sand at 1500 and 2000 grit, a coat of wax, and two coats of clear. Elements 2 and 3 (first image) came out the cleanest.
 
 The mold and layup process above is shared between every carbon part on our cars, from wing elements to the nosecone and undertray.
