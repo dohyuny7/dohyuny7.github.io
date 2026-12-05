@@ -435,7 +435,7 @@ hr {
 .back-link:hover { color: var(--gold); }
 
 .project-content {
-  padding: 40px 0 60px;
+  padding-block: 40px 60px;   /* block only: keep .wrap's side padding */
   max-width: 960px;
 }
 .project-content h1 {
