@@ -23,7 +23,7 @@ Molds are machined from high-density foam on the team's ShopSabre CNC, then coat
 
 Plies are cut at 0 and 45 degrees, two per half, with epoxy brushed on by hand. The layup is a symmetric sandwich: 0, 45, a Rohacell foam core, then 45, 0 again, mirrored to keep the laminate balanced and prevent warping as it cures.
 
-Before the core goes in, whoever is working on the layup signs it. It serves no structural purpose and does not alter the visual finish of the car, but it's a long-standing aero team tradition on every component the team lays up. Our way of leaving our legacy on the cars we build. 
+Before the core goes in, whoever is working on the layup signs it. It serves no structural purpose and does not alter the visual finish of the car, but it's a long-standing aero team tradition on every component the team lays up.
 
 ## Vacuum bagging and cure
 
@@ -36,6 +36,6 @@ A layer of peel ply goes directly over the part, under the breather and bag, so 
 
 ![Cured and finished element 1](figures/07-cured-element-1.jpg "right square y35")
 
-After demolding, the part gets a quick finish sand at 1500 and 2000 grit, a coat of wax, and two coats of clear. Elements 2 and 3 (very first image) in particular came out particularly well. The reflective carbon finish is beautiful and is usually one of the first parts people look at on the car. 
+After demolding, the part gets a quick finish sand at 1500 and 2000 grit, a coat of wax, and two coats of clear. Elements 2 and 3 (first image) came out the cleanest; they're usually the first parts people notice on the car.
 
 The mold and layup process above is shared between every carbon part on our cars, from wing elements to the nosecone and undertray.

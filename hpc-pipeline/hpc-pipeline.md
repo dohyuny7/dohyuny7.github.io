@@ -2,7 +2,7 @@
 
 **Berkeley Formula Racing - Python, aiohttp, asyncssh - Oracle Cloud + Sabalcore**
 
-BFR runs CFD on Sabalcore, an external HPC provider, via a 60,000-core-hour sponsorship I secured for the 2026 season alongside a STAR-CCM+ Power-on-Demand license. Getting a job from a teammate's laptop onto that cluster, and a result back, is a problem most FSAE teams solve badly or not at all: it usually means SSH, PBS scripting, and manual file transfer, which places a long overhead on any CFD and becomes a tedious task for anyone who isn't already comfortable on the command line. I built and now maintain the tool that allows anyone on our team to submit a job, monitor it, and download the result, all within an hour.
+BFR runs CFD on Sabalcore, an external HPC provider, via a 60,000-core-hour sponsorship I secured for the 2026 season alongside a STAR-CCM+ Power-on-Demand license. Getting a job from a teammate's laptop onto that cluster, and a result back, is a problem that, for most teams, means SSH, PBS scripting, and manual file transfer, which places a long overhead on any CFD and becomes a tedious task for anyone who isn't already comfortable on the command line. I built and now maintain the tool that allows anyone on our team to submit a job, monitor it, and download the result, all within an hour.
 
 ## Rebuild
 
@@ -34,7 +34,7 @@ The cluster monitor and job status update live via server-sent events rather tha
 
 The backend is a handful of focused Python modules: request handling and the frontend server, job validation and resource checking, and an SSH backend with a mock implementation swapped in for testing, so the submission and validation logic has real test coverage without needing a live cluster connection for every run. The service is deployed under systemd for automatic restart, served over TLS, and authenticates to the cluster with a dedicated SSH key rather than a shared password.
 
-Getting it running exposed a few things nobody had documented anywhere. The cluster's actual home-directory path didn't match its own documentation, `qstat` output needed a proper key-value parser after the naive columnar one silently produced wrong job states, and the partition-availability parser broke on one specific partition name because it happened to contain the letter the field-splitter was matching on. None of that shows up in a demo; all of it is why the tool works reliably now instead of intermittently.
+Getting it running exposed a few things nobody had documented anywhere. The cluster's actual home-directory path didn't match its own documentation, `qstat` output needed a proper key-value parser after the naive columnar one silently produced wrong job states, and the partition-availability parser broke on one specific partition name because it happened to contain the letter the field-splitter was matching on.
 
 ## CFD Standards
 
@@ -42,6 +42,6 @@ Building the pipeline surfaced a second problem: even with reliable job submissi
 
 ## Result
 
-Ten people (six returning teammates and four new recruits with no prior HPC experience), are all now running CFD through this tool without touching SSH, PBS, or a terminal. The team has run roughly 140 simulations and consumed over 20,000 of the sponsored core-hours through it this season, allowing BFR to iterate much more rapidly than was possible previously. 
+Ten people (six returning teammates and four new recruits with no prior HPC experience), are all now running CFD through this tool without touching SSH, PBS, or a terminal. The team has run roughly 140 simulations and consumed over 20,000 of the sponsored core-hours through it this season.
 
 ![Jobs panel with live core-hour balance](figures/jobs-panel.png)
