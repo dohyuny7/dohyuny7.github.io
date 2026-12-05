@@ -111,7 +111,7 @@
 
   function build() {
     const oc = document.createElement('canvas'); oc.width = FW; oc.height = FH;
-    const o = oc.getContext('2d'); o.drawImage(img, 0, 0);
+    const o = oc.getContext('2d'); o.drawImage(img, 0, 0, FW, FH);   // the cutout file may be stored at 2x; trace it in frame px
     const a = o.getImageData(0, 0, FW, FH).data;
     let m = new Uint8Array(GW * GH), x0 = FW, x1 = 0, y0 = FH, y1 = 0, sx = 0, sy = 0, n = 0;
     for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) if (a[(y * FW + x) * 4 + 3] > 110) {

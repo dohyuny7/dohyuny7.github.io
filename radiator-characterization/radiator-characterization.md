@@ -9,7 +9,7 @@ Our car runs two KTM 450 SX-F radiators, one on each side of the driver. Until t
 
 ## Where the data came from
 
-The pressure-drop data comes from an ME 103 wind tunnel study run by my teammate Yankang Liu and four classmates in Fall 2024. I was not involved in the testing. My part started once their report was done: going through their data, deciding which of it to use, converting it into coefficients STAR-CCM+ could take, and building the porous region into our full-car model. The tunnel photos and plots on this page are from their report.
+The pressure-drop data comes from an ME 103 wind tunnel study a group of students ran in Fall 2024. I wasn't part of the testing. My part started once their report was done: going through their data, deciding which of it to use, converting it into coefficients STAR-CCM+ could take, and building the porous region into our full-car model. The tunnel photos and plots on this page are from their report.
 
 Their setup mounted an 11" by 4.5" section of the radiator core in the 10" by 12" wind tunnel in Hesse Hall. They measured total pressure in front of and behind the core with a pitot tube and an inclined manometer, sweeping tunnel speed from about 4 to 20 m/s. They repeated the sweep at three pitot heights (15⅝", 13⅝" and 11") and at four radiator angles (±10° and ±15°), then fit each sweep to
 

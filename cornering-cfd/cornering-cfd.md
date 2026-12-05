@@ -5,9 +5,9 @@
 **Berkeley Formula Racing - B26 - Simcenter STAR-CCM+**
 Full-car steady RANS (k-ω SST) in a rotating reference frame, 8.5 m skidpad radius at 10.18 m/s, 131M cells
 
-Most of the team's CFD is straight-line, but the car spends much of a lap cornering, and our own track testing already showed the flow changes there: on the B26 rear wing, [tufts near the endplates stayed attached on the straights but separated in corners](../aero-validation/index.html), which a straight-line simulation has no way to predict. Teammate Yankang Liu and I built a steady-state skidpad simulation to answer the obvious questions: how much downforce does the car actually keep mid-corner, where does it lose it, and does the aero balance move?
+Most of the team's CFD is straight-line, but the car spends much of a lap cornering, and our own track testing already showed the flow changes there: on the B26 rear wing, [tufts near the endplates stayed attached on the straights but separated in corners](../aero-validation/index.html), which a straight-line simulation has no way to predict. So we built a steady-state skidpad simulation to answer the obvious questions: how much downforce does the car actually keep mid-corner, where does it lose it, and does the aero balance move?
 
-Yankang and I worked out the vehicle dynamics side together: how to turn lap sim data into steering, roll, slip and camber on the CFD model. I did the mesh refinement work and a lot of the debugging needed to get the full-car case running and converging, and the B26 baseline run in the results section is mine. Yankang wrote the team's setup guide, which is where the diagrams on this page come from. The setup is now the team's standard template for cornering runs.
+The vehicle dynamics side meant turning lap sim data into steering, roll, slip and camber on the CFD model. I did the mesh refinement and a lot of the debugging needed to get the full-car case running and converging, and the B26 baseline run in the results section is mine. The diagrams on this page come from the team's setup guide. The setup is now the team's standard template for cornering runs.
 
 ## Turning a corner in a steady solver
 
