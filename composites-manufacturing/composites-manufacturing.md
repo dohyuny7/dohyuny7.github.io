@@ -21,13 +21,13 @@ Molds are machined from high-density foam on the team's ShopSabre CNC, then coat
 
 ![Signatures on the Rohacell core](figures/04-rohacell-core.jpg "left square y45")
 
-Plies are cut at 0 and 45 degrees, two per half, with epoxy brushed on by hand. The layup is a symmetric sandwich: 0, 45, a Rohacell foam core, then 45, 0 again, mirrored to keep the laminate balanced and prevent warping as it cures.
+The fabric is a thin woven carbon cloth. Plies are cut at 0 and 45 degrees, two per half, and wetted out by hand with West System 105 epoxy and 206 slow hardener. The layup is a symmetric sandwich: 0, 45, a Rohacell foam core, then 45, 0 again, mirrored to keep the laminate balanced and prevent warping as it cures.
 
 Before the core goes in, whoever is working on the layup signs it. It serves no structural purpose and does not alter the visual finish of the car, but it's a long-standing aero team tradition on every component the team lays up.
 
 ## Vacuum bagging and cure
 
-A layer of peel ply goes directly over the part, under the breather and bag, so the two can be pulled off cleanly after cure without taking the surface with them. The whole stack is then sealed under vacuum, roughly 25 inHg, using yellow sealant tape around the tool perimeter to hold the bag down while it cures.
+A layer of peel ply goes directly over the part, under the breather and bag, so the two can be pulled off cleanly after cure without taking the surface with them. The whole stack is then sealed under vacuum, roughly 25 inHg, using yellow sealant tape around the tool perimeter to hold the bag down. It stays under vacuum for a 24-hour cure.
 
 ![Peel ply over the wet layup](figures/05-peel-ply.jpg)
 ![Sealed under vacuum](figures/06-vacuum-bag.jpg)

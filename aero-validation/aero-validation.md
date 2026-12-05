@@ -2,9 +2,9 @@
 
 # Rear Wing Flow Visualization
 
-**Berkeley Formula Racing - B26 - On-track testing at competition speed**
+**Berkeley Formula Racing - B26 - On-track testing at about 15 m/s (34 mph)**
 
-I conducted two independent flow visualization methods on the two B26 rear wing flaps (flap 1 and flap 2, counted up from the mainplane), both run on track at full competition speed: surface oil flow visualization, and yarn tufts filmed from an onboard rearward-facing GoPro camera. The flow-viz is a fluorescent mixture of kerosene oil and pigment applied on test sections before running the car, where local shear streaks it in the direction of flow. Regions with clean, near-invisible streaks mark high-shear attached flow, while pooling or splotching marks low shear separated flow. The tufts show the direction and quality of flow in real time. Between them, and analyzed against CFD, they identify the same spanwise structure three different ways.
+I conducted two independent flow visualization methods on the two B26 rear wing flaps (flap 1 and flap 2, counted up from the mainplane), both run on track at about 15 m/s (34 mph): surface oil flow visualization, and yarn tufts filmed from an onboard rearward-facing GoPro camera. The flow-viz is a fluorescent mixture of kerosene oil and pigment applied on test sections before running the car, where local shear streaks it in the direction of flow. Regions with clean, near-invisible streaks mark high-shear attached flow, while pooling or splotching marks low shear separated flow. The tufts show the direction and quality of flow in real time. Between them, and analyzed against CFD, they identify the same spanwise structure three different ways.
 
 ## The spanwise structure
 

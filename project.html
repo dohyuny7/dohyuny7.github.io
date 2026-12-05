@@ -77,6 +77,12 @@ body::after {
   .project-content table { display: block; overflow-x: auto; font-size: 14px; }
   .project-content td, .project-content th { white-space: nowrap; }
 }
+@media (max-width: 420px) {   /* phones: tighter cells so 4-column result tables fit without sideways scrolling */
+  .project-content table { font-size: 13px; }
+  .project-content td, .project-content th { padding: .55em .5em; }
+  .project-content td:first-child, .project-content th:first-child { padding-left: .3em; }
+  .project-content td:last-child { white-space: normal; }   /* sentence-length description columns wrap */
+}
 /* ---------- spec block: replaces the writeup's bold team/tools line under the H1 ---------- */
 .spec { margin: 1.4em 0 2.2em; border: 1px solid var(--line); overflow: hidden; font-family: var(--mono); }
 .spec dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0; }
@@ -151,7 +157,7 @@ body::after {
 
   // Spec block under the title: [label, value] cells, then three headline numbers. Values come from each writeup.
   const SPEC = {
-    'aero-validation': { cells: [['Team', 'Berkeley Formula Racing · B26'], ['Method', 'Oil flow and tufts on track at competition speed, compared with full-car CFD'], ['Tools', 'Fluorescent oil-flow mix, yarn tufts, onboard GoPro, STAR-CCM+'], ['Role', 'Ran both tests and the CFD comparison']],
+    'aero-validation': { cells: [['Team', 'Berkeley Formula Racing · B26'], ['Method', 'Oil flow and tufts on track at about 15 m/s (34 mph), compared with full-car CFD'], ['Tools', 'Fluorescent oil-flow mix, yarn tufts, onboard GoPro, STAR-CCM+'], ['Role', 'Ran both tests and the CFD comparison']],
       stats: [['3 of 3', 'methods place the attached band at roughly the same span station']] },
     'cornering-cfd': { cells: [['Team', 'Berkeley Formula Racing · B26'], ['Tools', 'Simcenter STAR-CCM+, team lap sim'], ['Setup', 'Full-car steady RANS (k-ω SST), rotating reference frame, 131M cells'], ['Role', 'Mesh refinement, convergence debugging and the B26 baseline run; co-developed the lap sim to CFD setup']],
       stats: [['89%', 'of straight-line downforce coefficient (ClA) kept mid-corner'], ['−21%', 'undertray downforce mid-corner, the biggest loss'], ['2 cm', 'forward shift in center of pressure']] },
@@ -163,7 +169,7 @@ body::after {
       stats: [['4–13×', 'faster convergence (wall-clock) with the ML warm start'], ['5×', 'faster pressure solve from cached LU']] },
     'hpc-pipeline': { cells: [['Team', 'Berkeley Formula Racing'], ['Stack', 'Python, aiohttp, asyncssh'], ['Runs on', 'Oracle Cloud VM + Sabalcore HPC'], ['Role', 'Built it and maintain it']],
       stats: [['<30 min', 'per straight-line simulation on the cluster, down from 4+ days on the team workstation'], ['10', 'engineers running CFD through it'], ['~140', 'simulations this season']] },
-    'composites-manufacturing': { cells: [['Team', 'Berkeley Formula Racing · B27'], ['Parts', 'Front wing elements'], ['Process', 'Wet layup, symmetric 0/45 sandwich with a foam core, vacuum-bag cure'], ['Tools', 'ShopSabre CNC, Duratec primer, Rohacell core, orbital sander']],
+    'composites-manufacturing': { cells: [['Team', 'Berkeley Formula Racing · B27'], ['Parts', 'Front wing elements'], ['Process', 'Wet layup in West System 105/206, symmetric 0/45 sandwich with a Rohacell core, 24 h vacuum-bag cure'], ['Tools', 'ShopSabre CNC, Duratec primer, Rohacell core, orbital sander']],
       stats: [['100+', 'hours of mold prep, layup and finishing']] },
   };
   window.buildSpec = function (root) {

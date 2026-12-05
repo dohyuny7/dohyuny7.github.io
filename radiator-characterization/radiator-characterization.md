@@ -50,7 +50,7 @@ I then added each radiator to the full-car model as a porous region with these c
 
 ## Result
 
-To see what the radiators actually change, I ran the B26 straight-line case twice with identical geometry and mesh settings, once with the porous regions and once without. Both are half-car runs with a symmetry plane at 15 m/s, with the ground moving at freestream speed and the wheels as rotating walls, so the forces below are for half the car and one radiator. Downforce is positive.
+To see what the radiators actually change, I ran the B26 straight-line case twice with identical geometry and mesh settings, once with the porous regions and once without. Both are half-car runs with a symmetry plane at 15 m/s, with the ground moving at freestream speed, the wheels as rotating walls, 10 prism layers at y+ < 1, and forces averaged over the last 100 iterations, so the forces below are for half the car and one radiator. Downforce is positive.
 
 | | No radiator | Radiator | Change |
 |---|---|---|---|

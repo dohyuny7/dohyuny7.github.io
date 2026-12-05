@@ -38,7 +38,7 @@ The lap sim data is for a right turn and the simulation is a left turn, so every
 
 ## Mesh and solver
 
-The template uses a 30 mm base size. My B26 baseline ran at 40 mm, which still came out to 131 million cells for the full car. Physics is steady, constant density, k-ω SST, with the coupled implicit solver at a relaxation of 0.3. The run stops when total aero downforce settles to within 0.01 between its max and min; the guide recommends budgeting 2,500 to 3,000 iterations.
+The template uses a 30 mm base size. My B26 baseline ran at 40 mm, which still came out to 131 million cells for the full car. The wall mesh has 10 prism layers at y+ < 1. Physics is steady, constant density, k-ω SST, with the coupled implicit solver at a relaxation of 0.3. The run stops when total aero downforce settles to within 0.01 N between its max and min over the last 100 iterations, and reported forces are the average over those 100; the guide recommends budgeting 2,500 to 3,000 iterations.
 
 ## B26 results
 

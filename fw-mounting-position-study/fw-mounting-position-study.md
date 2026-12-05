@@ -3,7 +3,7 @@
 # Front Wing Mounting Height Study
 
 **Berkeley Formula Racing - B26 - Simcenter STAR-CCM+**
-Half-car RANS at 20 m/s, 37M cells - 7 mounting positions at 0.125" spacing - moving ground at freestream speed, wheels as rotating walls
+Half-car RANS at 20 m/s, 37M cells - 7 mounting positions at 0.125" spacing - moving ground at freestream speed, wheels as rotating walls, 10 prism layers at y+ < 1, forces averaged over the last 100 iterations
 
 ![B26 surface pressure, CFD overview](figures/carview-cp-top-front-right.png "right")
 
@@ -33,4 +33,4 @@ At the correct height, the front wing's inboard vortex deflects the front-tire w
 
 ## Result
 
-The two lowest positions cross the CAD clearance limit. Of the five that clear it, -0.125" gave the most downforce, and we ran it for the rest of competition. The sweep also shows that lower isn't automatically better: by -0.375" the undertray loss outweighs the front wing gain.
+Only the lowest position, -0.375", crosses the CAD clearance limit. Of the six that clear it, -0.125" gave the most total downforce, so clearance wasn't what decided the height: going below -0.125" already cost downforce. We ran -0.125" for the rest of competition. The sweep also shows that lower isn't automatically better: by -0.375" the undertray loss outweighs the front wing gain.
