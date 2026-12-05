@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dohyun Yang</title>
+<meta name="description" content="Dohyun Yang — Lead Aerodynamics Engineer, Berkeley Formula Racing. Mechanical Engineering, UC Berkeley.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dohyun Yang">
+<meta property="og:title" content="Dohyun Yang — Project writeup">
+<meta property="og:description" content="Lead Aerodynamics Engineer, Berkeley Formula Racing. CFD, on-track testing and applied machine learning for a Formula SAE car. Mechanical Engineering at UC Berkeley.">
+<meta property="og:url" content="https://dohyuny7.github.io/project.html">
+<meta property="og:image" content="https://dohyuny7.github.io/_site-assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>
   // One page renders any project's markdown. The <base> makes the writeup's relative figure paths resolve.
   window.PROJECTS = ['aero-validation', 'cornering-cfd', 'fw-mounting-position-study', 'radiator-characterization', 'navier-stokes-solver', 'hpc-pipeline', 'composites-manufacturing'];
@@ -54,7 +64,12 @@ body::after {
 .pager a.next { text-align: right; }
 .foot { margin-top: 80px; padding: 24px var(--pad); border-top: 1px solid var(--line); color: var(--text-faint); display: flex; justify-content: space-between; }
 .foot a { color: var(--dim); }
-@media (max-width: 640px) { .nav ul { gap: 14px; } .pager { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .nav ul { gap: 14px; } .pager { grid-template-columns: 1fr; }
+  /* keep a value with its unit; a wide table scrolls sideways instead of squeezing */
+  .project-content table { display: block; overflow-x: auto; font-size: 14px; }
+  .project-content td, .project-content th { white-space: nowrap; }
+}
 </style>
 </head>
 <body>

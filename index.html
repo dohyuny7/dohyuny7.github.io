@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dohyun Yang</title>
 <meta name="description" content="Dohyun Yang — Lead Aerodynamics Engineer, Berkeley Formula Racing. Mechanical Engineering, UC Berkeley.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dohyun Yang">
+<meta property="og:title" content="Dohyun Yang — Aerodynamics, Berkeley Formula Racing">
+<meta property="og:description" content="Lead Aerodynamics Engineer, Berkeley Formula Racing. CFD, on-track testing and applied machine learning for a Formula SAE car. Mechanical Engineering at UC Berkeley.">
+<meta property="og:url" content="https://dohyuny7.github.io/">
+<meta property="og:image" content="https://dohyuny7.github.io/_site-assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -110,6 +119,7 @@ section.block { padding: clamp(72px, 10vh, 120px) var(--pad); max-width: 1440px;
 .tile:hover .media img { transform: scale(1.04); }
 .tile:hover .media img.b { opacity: 1; }
 .tile:hover .media img.a { opacity: 0; }
+.dim { filter: brightness(.72); }   /* bright daylight photos: sit them back a little on the dark page */
 .invert { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(1.1); }
 .tile .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,11,13,.97) 0%, rgba(10,11,13,.75) 32%, rgba(10,11,13,0) 65%); }
 .tile .body { position: relative; padding: 24px 26px 26px; }
@@ -167,12 +177,15 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
   .work > * { grid-column: span 12 !important; grid-row: auto !important; min-height: 380px; }
   .t-12 { min-height: 160px !important; }
   .tile p { max-height: 200px; opacity: 1; }
+  /* the blurb is always shown here, so the text block is taller: carry the shade further up the image */
+  .tile .shade { background: linear-gradient(0deg, rgba(10,11,13,.97) 0%, rgba(10,11,13,.88) 45%, rgba(10,11,13,.25) 85%, rgba(10,11,13,.1) 100%); }
   .about { grid-template-columns: 1fr; }
   .nav ul { gap: 16px; }
   .sec-head { grid-template-columns: 1fr; }
   .sec-num { display: none; }
   .hint { display: none; }
 }
+@media (hover: none) { .hover-hint { display: none; } }   /* touch screens can't hover to swap track and sim */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .hero h1 span i, .rv { transform: none; opacity: 1; }
@@ -212,14 +225,14 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
   <div class="sec-head rv">
     <div class="sec-num">01</div>
     <h2>Selected work</h2>
-    <div class="mono">Hover a project: track ↔ sim</div>
+    <div class="mono hover-hint">Hover a project: track ↔ sim</div>
   </div>
 
   <div class="work">
     <a class="tile t-feature rv" href="project.html?p=aero-validation">
       <div class="media">
-        <img class="a" src="aero-validation/figures/flowviz-pressure.jpg" alt="">
-        <img class="b invert" src="aero-validation/figures/q-criterion-pressure.png" alt="">
+        <img loading="lazy" class="a" src="_site-assets/thumbs/aero-validation-flowviz-pressure.jpg" alt="">
+        <img loading="lazy" class="b invert" src="aero-validation/figures/q-criterion-pressure.png" alt="">
       </div>
       <div class="shade"></div>
       <span class="idx mono">P—01</span>
@@ -234,8 +247,8 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
 
     <a class="tile t-4 rv" href="project.html?p=cornering-cfd">
       <div class="media">
-        <img class="a" src="cornering-cfd/figures/car-cornering-photo.jpg" alt="">
-        <img class="b invert" src="cornering-cfd/figures/streamlines-hero.png" alt="">
+        <img loading="lazy" class="a dim" src="cornering-cfd/figures/car-cornering-photo.jpg" alt="">
+        <img loading="lazy" class="b invert" src="_site-assets/thumbs/cornering-cfd-streamlines-hero.jpg" alt="">
       </div>
       <div class="shade"></div>
       <span class="idx mono">P—02</span>
@@ -250,8 +263,8 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
 
     <a class="tile t-4 rv" href="project.html?p=fw-mounting-position-study">
       <div class="media">
-        <img class="a" src="fw-mounting-position-study/figures/car-nose-photo.jpg" alt="">
-        <img class="b invert" src="fw-mounting-position-study/figures/carview-cp-top-front-right.png" alt="">
+        <img loading="lazy" class="a dim" src="fw-mounting-position-study/figures/car-nose-photo.jpg" alt="">
+        <img loading="lazy" class="b invert" src="_site-assets/thumbs/fw-mounting-position-study-carview-cp-top-front-right.jpg" alt="">
       </div>
       <div class="shade"></div>
       <span class="idx mono">P—03</span>
@@ -266,8 +279,8 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
 
     <a class="tile t-5 rv" href="project.html?p=radiator-characterization">
       <div class="media">
-        <img class="a" src="radiator-characterization/figures/radiator-in-tunnel.jpg" alt="">
-        <img class="b invert" src="radiator-characterization/figures/geometry-radiators.png" alt="">
+        <img loading="lazy" class="a dim" src="radiator-characterization/figures/radiator-in-tunnel.jpg" alt="">
+        <img loading="lazy" class="b invert" src="_site-assets/thumbs/radiator-characterization-geometry-radiators.jpg" alt="">
       </div>
       <div class="shade"></div>
       <span class="idx mono">P—04</span>
@@ -283,8 +296,8 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
 
     <a class="tile t-7 rv" href="project.html?p=navier-stokes-solver">
       <div class="media">
-        <img class="a invert" src="navier-stokes-solver/figures/04-streamlines.png" alt="">
-        <img class="b invert" src="navier-stokes-solver/figures/05-pressure.png" alt="">
+        <img loading="lazy" class="a invert" src="_site-assets/thumbs/navier-stokes-solver-04-streamlines.png" alt="">
+        <img loading="lazy" class="b invert" src="navier-stokes-solver/figures/05-pressure.png" alt="">
       </div>
       <div class="shade"></div>
       <span class="idx mono">P—05</span>
@@ -300,8 +313,8 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
 
     <a class="tile t-6 rv" href="project.html?p=hpc-pipeline">
       <div class="media">
-        <img class="a" src="hpc-pipeline/figures/jobs-panel.png" alt="">
-        <img class="b" src="_site-assets/hero/live-console-card.png" alt="">
+        <img loading="lazy" class="a" src="hpc-pipeline/figures/jobs-panel.png" alt="">
+        <img loading="lazy" class="b" src="_site-assets/hero/live-console-card.png" alt="">
       </div>
       <div class="shade"></div>
       <span class="idx mono">P—06</span>
@@ -316,8 +329,8 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
 
     <a class="tile t-6 rv" href="project.html?p=composites-manufacturing">
       <div class="media">
-        <img class="a" src="composites-manufacturing/figures/08-cured-elements-2-3.jpg" alt="">
-        <img class="b" src="composites-manufacturing/figures/03-layup.jpg" alt="">
+        <img loading="lazy" class="a dim" src="_site-assets/thumbs/composites-manufacturing-08-cured-elements-2-3.jpg" alt="">
+        <img loading="lazy" class="b" src="_site-assets/thumbs/composites-manufacturing-03-layup.jpg" alt="">
       </div>
       <div class="shade"></div>
       <span class="idx mono">P—07</span>
@@ -348,7 +361,7 @@ footer { padding: 24px var(--pad); border-top: 1px solid var(--line); color: var
   </div>
   <div class="about">
     <div class="portrait rv">
-      <img src="_site-assets/headshot.jpg" alt="Dohyun Yang">
+      <img loading="lazy" src="_site-assets/thumbs/headshot.jpg" alt="Dohyun Yang">
       <span class="cap mono">Aero · BFR</span>
     </div>
     <div class="rv">

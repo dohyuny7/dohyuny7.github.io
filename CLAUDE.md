@@ -7,17 +7,16 @@ Static GitHub Pages site (`.nojekyll`, no build step). Push to `main` = deploy t
 - `index.html` — landing page:
   - interactive smoke-rake hero (`_site-assets/smoke.js`, images in `_site-assets/hero/`)
   - Work tiles (`#work`), each a photo plus a CFD image, linking to `project.html?p=<project>`
-  - About section, with the headshot at `_site-assets/headshot.jpg`
+  - About section, with the headshot at `_site-assets/thumbs/headshot.jpg` (original: `_site-assets/headshot.jpg`)
 - `project.html?p=<project>` — the project page used by the landing page. It renders `<project>/<project>.md` in the
   new style. The project list and the prev/next titles are `PROJECTS` and `TITLES` in that file.
-- `projects.html` and the `<project>/index.html` shells are the old design. They are kept so existing links keep
-  working, and the landing page no longer links to them.
-- `_mock/` is local-only (git-ignored). It holds the hero's design notes and `HANDOFF.md`. The live copies are the
-  root files above, so edit those.
-- `<project>/index.html` — old-design shell per project; only `<title>`, `<meta name="description">` and `data-md="./<project>.md"` differ.
+- `projects.html` and `<project>/index.html` are redirect stubs to `/#work` and `/project.html?p=<project>`. They keep old links working.
+- `_mock/` is local-only (git-ignored): the staging copy of the landing page, the hero design notes and `HANDOFF.md`.
+  Edit the mock, preview it at `/_mock/index.html`, then run `sh _mock/publish.sh`. That writes `index.html`, `project.html`,
+  `_site-assets/smoke.js` and `_site-assets/hero/` with the paths rewritten. It does not commit.
 - `<project>/<project>.md` — the writeup. `_site-assets/site.js` fetches it and renders it with `marked`.
 - `<project>/figures/` — images and video for that project.
-- `site-manifest.md` — project order and status (source of truth). `README.md` is an older working-notes file and partly stale (old `writeup.md` naming).
+- `site-manifest.md` — project order and status (source of truth). `README.md` is a short overview plus writing conventions and open questions.
 
 ## Rendering rules (site.js)
 
@@ -32,7 +31,7 @@ Static GitHub Pages site (`.nojekyll`, no build step). Push to `main` = deploy t
 ## Adding or updating a project (photos + summary from Dohyun)
 
 1. Copy figures into `<project>/figures/`, renamed per `site-manifest.md`: lowercase, hyphenated, descriptive; sequential steps get `01-`, `02-`; `.jpg` not `.jpeg`; video `.mp4`. Downscale large photos (`sips -Z 2400 file.jpg`) — phone JPGs are 4–7 MB.
-2. New project: copy `hpc-pipeline/index.html` to `<project>/index.html`, change title, description, `data-md`.
+2. New project: copy `hpc-pipeline/index.html` (a redirect stub) to `<project>/index.html` and change the title and slug.
 3. Write `<project>/<project>.md` in this shape:
    ```
    ![hero alt](figures/hero.jpg)
@@ -48,7 +47,7 @@ Static GitHub Pages site (`.nojekyll`, no build step). Push to `main` = deploy t
 
    ## Result   (the decision or outcome it drove)
    ```
-4. Add or update its tile in `index.html` `#work`, and add the slug to `PROJECTS` and `TITLES` in `project.html`. Keep the old card in `projects.html` in step. Update `site-manifest.md` status.
+4. Add or update its tile in `_mock/index.html` `#work`. Tile images over ~300 KB get a ≤1400 px copy in `_site-assets/thumbs/` (`sips -Z 1400`), and every tile `<img>` gets `loading="lazy"`. Add the slug to `PROJECTS` and `TITLES` in `_mock/project.html`, then run `_mock/publish.sh`. Update `site-manifest.md` status.
 5. Preview: `preview_start` with the `site` config in `.claude/launch.json` (port 8780; 8765 is taken by another app). Markdown is fetched, so `file://` won't work.
 
 ## Writing voice

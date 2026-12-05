@@ -1,33 +1,11 @@
 # Portfolio — Dohyun Yang
 
-Working directory. Each project folder holds `writeup.md` plus a `figures/` subfolder.
-Assembled into a static site at the end.
+Source for https://dohyuny7.github.io/. Static GitHub Pages site with no build step; pushing to `main` deploys it.
 
-## Project order (site nav)
-
-| # | Folder | Status |
-|---|---|---|
-| 01 | b27-rear-wing | Not started — flagship, largest page |
-| 02 | flow-visualization | Not started — only true correlation item, high priority |
-| 03 | fw-mounting-position | **Draft complete**, figures need revision |
-| 04 | radiator-characterization | Not started |
-| 05 | hpc-pipeline | Not started |
-| 06 | navier-stokes-solver | Not started — link repo |
-| 07 | wind-tunnel | Not started — build log, in progress |
-| 08 | airfoilnet | Not started |
-| 09 | composites | Not started — short, image-led |
-
-## Writeup template
-
-1. Summary (write last)
-2. Problem — constraints, what was wrong before
-3. Method — setup table, then narrative
-4. Results — findings, figures inline
-5. Outcome — what decision it drove
-6. Limitations
-7. Figure inventory (working notes; strip before publishing)
-
-Target 600–1000 words of body text per project, figure-led.
+- `index.html` is the landing page. `_site-assets/smoke.js` draws the smoke-rake hero.
+- `project.html?p=<project>` renders `<project>/<project>.md` with figures from `<project>/figures/`.
+- `<project>/index.html` and `projects.html` redirect old links to the new pages.
+- `site-manifest.md` has project order and status. `CLAUDE.md` has the rendering rules and how to add a project.
 
 ## Conventions
 
@@ -37,7 +15,7 @@ Target 600–1000 words of body text per project, figure-led.
 - Attribution: state per project what was owned vs contributed to
 - No claim below the stated numerical noise floor
 
-## Global TODOs
+## Open questions (working notes)
 
 - [ ] Reference velocity and frontal area for Cl/Cd normalization
 - [ ] What the ~15 N Total_Aero_DF vs Total_DF difference represents (wheel lift?)
